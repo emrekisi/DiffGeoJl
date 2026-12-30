@@ -1,0 +1,21 @@
+# Written by hand as a browser form would submit it. Not generated from Julia objects.
+schema = "diffgeojl-m0/1"
+title = "C2 reparametrized circle"
+kind = "curve"
+parameters = ["u"]
+constants = ["R"]
+components = ["R*cos(u + u^3)", "R*sin(u + u^3)", "0"]
+assumptions = ["R > 0"]
+torsion = "DoCarmo2016"
+quantities = ["speed", "curvature", "torsion"]
+
+[[domain]]
+parameter = "u"
+lower = "-inf"
+upper = "inf"
+lower_open = true
+upper_open = true
+
+[sampling]
+constants = { R = "2" }
+points = [["-1"], ["-1/2"], ["0"], ["1/2"], ["1"]]

@@ -1,0 +1,16 @@
+schema = "diffgeojl-m0/1"
+title = "Removable hole t/t"
+kind = "curve"
+parameters = ["t"]
+components = ["t", "t/t", "0"]
+quantities = ["speed", "curvature", "torsion"]
+
+[[domain]]
+parameter = "t"
+lower = "-1"
+upper = "1"
+lower_open = true
+upper_open = true
+
+[sampling]
+points = [["-3/4"], ["-1/4"], ["0"], ["1/4"], ["3/4"], ["1"]]

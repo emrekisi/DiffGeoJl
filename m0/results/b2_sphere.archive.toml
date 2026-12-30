@@ -1,0 +1,171 @@
+[environment]
+SymbolicUtils = "4.5.1"
+Symbolics = "7.0.2"
+julia = "1.12.1"
+platform = "x86_64-w64-mingw32"
+prototype = "0.0.2"
+
+[request]
+assumptions = ["R > 0"]
+components = ["R*sin(u)*cos(v)", "R*sin(u)*sin(v)", "R*cos(u)"]
+constants = ["R"]
+joint = []
+kind = "surface"
+parameters = ["u", "v"]
+quantities = ["metric", "area_density", "gaussian_curvature"]
+schema = "diffgeojl-m0/1"
+title = "B2 sphere in colatitude and longitude"
+torsion = "DoCarmo2016"
+
+    [[request.domain]]
+    lower = "0"
+    lower_open = true
+    parameter = "u"
+    upper = "pi"
+    upper_open = true
+    [[request.domain]]
+    lower = "0"
+    lower_open = true
+    parameter = "v"
+    upper = "2*pi"
+    upper_open = true
+
+    [request.sampling]
+    points = [["0", "1"], ["pi/2", "pi"], ["1/2", "1"], ["pi", "1"], ["pi/2", "2*pi"]]
+
+        [request.sampling.constants]
+        R = "2"
+
+[response]
+rules_version = "m0-rules/2"
+
+    [response.interpretation]
+    input_conditions = []
+
+        [response.interpretation.statement]
+        assumptions = ["R > 0"]
+        components = ["R*sin(u)*cos(v)", "R*sin(u)*sin(v)", "R*cos(u)"]
+        constants = ["R"]
+        joint = []
+        kind = "surface"
+        parameters = ["u", "v"]
+        quantities = ["metric", "area_density", "gaussian_curvature"]
+        schema = "diffgeojl-m0/1"
+        torsion = "DoCarmo2016"
+
+            [[response.interpretation.statement.domain]]
+            lower = "0"
+            lower_open = true
+            parameter = "u"
+            upper = "pi"
+            upper_open = true
+            [[response.interpretation.statement.domain]]
+            lower = "0"
+            lower_open = true
+            parameter = "v"
+            upper = "2*pi"
+            upper_open = true
+
+            [response.interpretation.statement.sampling]
+            points = [["0", "1"], ["pi/2", "pi"], ["1/2", "1"], ["pi", "1"], ["pi/2", "2*pi"]]
+
+                [response.interpretation.statement.sampling.constants]
+                R = "2"
+
+    [[response.quantities]]
+    conditions = []
+    convention = ""
+    name = "metric.E"
+    reason = ""
+    rules = []
+    status = "valid_on_domain"
+    value = "R^2"
+    [[response.quantities]]
+    conditions = []
+    convention = ""
+    name = "metric.F"
+    reason = ""
+    rules = []
+    status = "valid_on_domain"
+    value = "0"
+    [[response.quantities]]
+    conditions = []
+    convention = ""
+    name = "metric.G"
+    reason = ""
+    rules = []
+    status = "valid_on_domain"
+    value = "R^2*sin(u)^2"
+    [[response.quantities]]
+    conditions = []
+    convention = ""
+    name = "metric.det"
+    reason = ""
+    rules = []
+    status = "valid_on_domain"
+    value = "R^4*sin(u)^2"
+    [[response.quantities]]
+    convention = ""
+    name = "area_density"
+    reason = ""
+    rules = ["S7 sin(u) keeps one sign for u in (0, pi)"]
+    status = "valid_on_domain"
+    value = "R^2*sin(u)"
+
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "R^4*sin(u)^2"
+        necessary = true
+        origin = "operation"
+        relation = "nonzero"
+        rules = ["S2 assumption R > 0", "S7 sin(u) keeps one sign for u in (0, pi)"]
+        status = "proved"
+        witness = []
+    [[response.quantities]]
+    convention = ""
+    name = "gaussian_curvature"
+    reason = ""
+    rules = []
+    status = "valid_on_domain"
+    value = "1/R^2"
+
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "R^4*sin(u)^2"
+        necessary = true
+        origin = "operation"
+        relation = "nonzero"
+        rules = ["S2 assumption R > 0", "S7 sin(u) keeps one sign for u in (0, pi)"]
+        status = "proved"
+        witness = []
+
+    [[response.samples]]
+    exact = ["", "4", "4", "", ""]
+    float64 = ["", "4.0", "4.0", "", ""]
+    mask = ["outside_domain", "valid", "valid", "outside_domain", "outside_domain"]
+    name = "metric.E"
+    [[response.samples]]
+    exact = ["", "0", "0", "", ""]
+    float64 = ["", "0.0", "0.0", "", ""]
+    mask = ["outside_domain", "valid", "valid", "outside_domain", "outside_domain"]
+    name = "metric.F"
+    [[response.samples]]
+    exact = ["", "4", "4*sin(1/2)^2", "", ""]
+    float64 = ["", "4.0", "0.9193953882637206", "", ""]
+    mask = ["outside_domain", "valid", "valid", "outside_domain", "outside_domain"]
+    name = "metric.G"
+    [[response.samples]]
+    exact = ["", "16", "16*sin(1/2)^2", "", ""]
+    float64 = ["", "16.0", "3.6775815530548823", "", ""]
+    mask = ["outside_domain", "valid", "valid", "outside_domain", "outside_domain"]
+    name = "metric.det"
+    [[response.samples]]
+    exact = ["", "4", "4*sin(1/2)", "", ""]
+    float64 = ["", "4.0", "1.917702154416812", "", ""]
+    mask = ["outside_domain", "valid", "valid", "outside_domain", "outside_domain"]
+    name = "area_density"
+    [[response.samples]]
+    exact = ["", "1/4", "1/4", "", ""]
+    float64 = ["", "0.25", "0.25", "", ""]
+    mask = ["outside_domain", "valid", "valid", "outside_domain", "outside_domain"]
+    name = "gaussian_curvature"

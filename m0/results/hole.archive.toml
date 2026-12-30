@@ -1,0 +1,157 @@
+[environment]
+SymbolicUtils = "4.5.1"
+Symbolics = "7.0.2"
+julia = "1.12.1"
+platform = "x86_64-w64-mingw32"
+prototype = "0.0.2"
+
+[request]
+assumptions = []
+components = ["t", "t/t", "0"]
+constants = []
+joint = []
+kind = "curve"
+parameters = ["t"]
+quantities = ["speed", "curvature", "torsion"]
+schema = "diffgeojl-m0/1"
+title = "Removable hole t/t"
+torsion = "DoCarmo2016"
+
+    [[request.domain]]
+    lower = "-1"
+    lower_open = true
+    parameter = "t"
+    upper = "1"
+    upper_open = true
+
+    [request.sampling]
+    points = [["-3/4"], ["-1/4"], ["0"], ["1/4"], ["3/4"], ["1"]]
+
+        [request.sampling.constants]
+
+[response]
+rules_version = "m0-rules/2"
+
+    [response.interpretation]
+    input_conditions = ["t != 0"]
+
+        [response.interpretation.statement]
+        assumptions = []
+        components = ["t", "t/t", "0"]
+        constants = []
+        joint = []
+        kind = "curve"
+        parameters = ["t"]
+        quantities = ["speed", "curvature", "torsion"]
+        schema = "diffgeojl-m0/1"
+        torsion = "DoCarmo2016"
+
+            [[response.interpretation.statement.domain]]
+            lower = "-1"
+            lower_open = true
+            parameter = "t"
+            upper = "1"
+            upper_open = true
+
+            [response.interpretation.statement.sampling]
+            points = [["-3/4"], ["-1/4"], ["0"], ["1/4"], ["3/4"], ["1"]]
+
+                [response.interpretation.statement.sampling.constants]
+
+    [[response.quantities]]
+    convention = ""
+    name = "speed"
+    reason = ""
+    rules = []
+    status = "conditional"
+    value = "1"
+
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "t"
+        necessary = true
+        origin = "input"
+        relation = "nonzero"
+        rules = ["exact substitution"]
+        status = "contradicted"
+        witness = ["t = 0"]
+    [[response.quantities]]
+    convention = "unsigned"
+    name = "curvature"
+    reason = ""
+    rules = []
+    status = "conditional"
+    value = "0"
+
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "t"
+        necessary = true
+        origin = "input"
+        relation = "nonzero"
+        rules = ["exact substitution"]
+        status = "contradicted"
+        witness = ["t = 0"]
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "1"
+        necessary = true
+        origin = "operation"
+        relation = "nonzero"
+        rules = []
+        status = "proved"
+        witness = []
+    [[response.quantities]]
+    convention = "DoCarmo2016: B = T x N, dB/ds = tau N"
+    name = "torsion"
+    reason = "fails everywhere: 0 != 0 (squared norm of x' x x'' (nonzero curvature))"
+    rules = []
+    status = "undefined"
+    value = ""
+
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "t"
+        necessary = true
+        origin = "input"
+        relation = "nonzero"
+        rules = ["exact substitution"]
+        status = "contradicted"
+        witness = ["t = 0"]
+        [[response.quantities.conditions]]
+        everywhere = false
+        expression = "1"
+        necessary = true
+        origin = "operation"
+        relation = "nonzero"
+        rules = []
+        status = "proved"
+        witness = []
+        [[response.quantities.conditions]]
+        everywhere = true
+        expression = "0"
+        necessary = true
+        origin = "operation"
+        relation = "nonzero"
+        rules = ["normal form of 0 is zero"]
+        status = "contradicted"
+        witness = []
+
+    [[response.samples]]
+    connected = [true, false, false, true, false]
+    exact = ["1", "1", "", "1", "1", ""]
+    float64 = ["1.0", "1.0", "", "1.0", "1.0", ""]
+    mask = ["valid", "valid", "undefined", "valid", "valid", "outside_domain"]
+    name = "speed"
+    [[response.samples]]
+    connected = [true, false, false, true, false]
+    exact = ["0", "0", "", "0", "0", ""]
+    float64 = ["0.0", "0.0", "", "0.0", "0.0", ""]
+    mask = ["valid", "valid", "undefined", "valid", "valid", "outside_domain"]
+    name = "curvature"
+    [[response.samples]]
+    connected = [false, false, false, false, false]
+    exact = ["", "", "", "", "", ""]
+    float64 = ["", "", "", "", "", ""]
+    mask = ["undefined", "undefined", "undefined", "undefined", "undefined", "outside_domain"]
+    name = "torsion"

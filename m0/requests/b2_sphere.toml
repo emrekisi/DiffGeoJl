@@ -1,0 +1,26 @@
+schema = "diffgeojl-m0/1"
+title = "B2 sphere in colatitude and longitude"
+kind = "surface"
+parameters = ["u", "v"]
+constants = ["R"]
+components = ["R*sin(u)*cos(v)", "R*sin(u)*sin(v)", "R*cos(u)"]
+assumptions = ["R > 0"]
+quantities = ["metric", "area_density", "gaussian_curvature"]
+
+[[domain]]
+parameter = "u"
+lower = "0"
+upper = "pi"
+lower_open = true
+upper_open = true
+
+[[domain]]
+parameter = "v"
+lower = "0"
+upper = "2*pi"
+lower_open = true
+upper_open = true
+
+[sampling]
+constants = { R = "2" }
+points = [["0", "1"], ["pi/2", "pi"], ["1/2", "1"], ["pi", "1"], ["pi/2", "2*pi"]]

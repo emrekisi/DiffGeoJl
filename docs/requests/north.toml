@@ -1,0 +1,29 @@
+schema = "diffgeojl-m0/1"
+title = "Sphere near the north pole"
+kind = "surface"
+parameters = ["x", "y"]
+components = ["x", "y", "sqrt(R^2 - x^2 - y^2)"]
+constants = ["R"]
+assumptions = ["R > 0"]
+quantities = ["metric", "area_density", "gaussian_curvature"]
+joint = ["x^2 + y^2 < R^2"]
+
+[[domain]]
+parameter = "x"
+lower = "-inf"
+upper = "inf"
+lower_open = true
+upper_open = true
+
+[[domain]]
+parameter = "y"
+lower = "-inf"
+upper = "inf"
+lower_open = true
+upper_open = true
+
+[sampling]
+constants = { R = "2" }
+points = [
+    ["0", "0"],
+]
