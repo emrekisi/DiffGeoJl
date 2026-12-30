@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="468" viewBox="0 0 1120 468" role="img" aria-labelledby="title desc">
+  <title id="title">Two geodesics between the same points on a cylinder</title>
+  <desc id="desc">A single turn of a helix, orange with the far side dashed, and a blue vertical segment connect P to Q. On unrolling, the paths reach opposite copies of Q on a rectangle of width four pi and height two pi.</desc>
+  <defs>
+    <linearGradient id="wall">
+      <stop stop-color="#ccd9ec"/><stop offset=".3" stop-color="#f1f6fc"/>
+      <stop offset=".62" stop-color="#e2ecf8"/><stop offset="1" stop-color="#c5d6e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="468" rx="16" fill="#f7f9fc"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f50">
+    <text x="213" y="46" font-size="25" fill="#193253" text-anchor="middle" font-weight="bold">On the cylinder</text>
+    <text x="763" y="46" font-size="25" fill="#193253" text-anchor="middle" font-weight="bold">After unrolling</text>
+    <path d="M411 38L411 430" fill="none" stroke="#d4dfeb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 102h180v268.712a90 28 0 0 1 -180 0Z" fill="url(#wall)"/>
+    <path d="M129.851 112.715L129.851 381.427" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M149.36 121.799L149.36 390.511" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M178.558 127.869L178.558 396.58" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M213 130L213 398.712" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M247.442 127.869L247.442 396.58" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M276.64 121.799L276.64 390.511" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M296.149 112.715L296.149 381.427" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 135.589a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 169.178a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 202.767a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 236.356a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 269.945a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 303.534a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 337.123a90 28 0 0 0 180 0" fill="none" stroke="#bbccdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 370.712a90 28 0 0 1 180 0" fill="none" stroke="#8da5bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+    <path d="M123 370.712a90 28 0 0 0 180 0" fill="none" stroke="#8099b9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M303 102L303 370.712" fill="none" stroke="#8099b9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="213" cy="102" rx="90" ry="28" fill="#e4edf8" stroke="#8099b9" stroke-width="1.8"/>
+    <path d="M123 102L123 370.712" fill="none" stroke="#215bbe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M303.000 236.356 C303.000 230.180 301.966 224.005 299.933 217.913 C297.901 211.820 294.869 205.811 290.942 199.963 C287.015 194.115 282.193 188.428 276.640 182.968 C271.086 177.508 264.802 172.276 258.000 167.322 C251.198 162.368 243.880 157.693 236.294 153.328 C228.707 148.964 220.854 144.910 213.000 141.178 C205.146 137.446 197.293 134.035 189.706 130.936 C182.120 127.836 174.802 125.047 168.000 122.537 C161.198 120.026 154.914 117.794 149.360 115.790 C143.807 113.786 138.985 112.009 135.058 110.393 C131.131 108.777 128.099 107.321 126.067 105.949 C124.034 104.577 123.000 103.289 123.000 102.000" fill="none" stroke="#d44c1e" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 9"/>
+    <path d="M123.000 370.712 C123.000 369.423 124.034 368.134 126.067 366.762 C128.099 365.390 131.131 363.935 135.058 362.319 C138.985 360.703 143.807 358.926 149.360 356.922 C154.914 354.917 161.198 352.686 168.000 350.175 C174.802 347.665 182.120 344.876 189.706 341.776 C197.293 338.676 205.146 335.266 213.000 331.534 C220.854 327.802 228.707 323.748 236.294 319.383 C243.880 315.019 251.198 310.344 258.000 305.390 C264.802 300.436 271.086 295.204 276.640 289.744 C282.193 284.284 287.015 278.597 290.942 272.749 C294.869 266.900 297.901 260.891 299.933 254.799 C301.966 248.707 303.000 242.531 303.000 236.356" fill="none" stroke="#fff" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123.000 370.712 C123.000 369.423 124.034 368.134 126.067 366.762 C128.099 365.390 131.131 363.935 135.058 362.319 C138.985 360.703 143.807 358.926 149.360 356.922 C154.914 354.917 161.198 352.686 168.000 350.175 C174.802 347.665 182.120 344.876 189.706 341.776 C197.293 338.676 205.146 335.266 213.000 331.534 C220.854 327.802 228.707 323.748 236.294 319.383 C243.880 315.019 251.198 310.344 258.000 305.390 C264.802 300.436 271.086 295.204 276.640 289.744 C282.193 284.284 287.015 278.597 290.942 272.749 C294.869 266.900 297.901 260.891 299.933 254.799 C301.966 248.707 303.000 242.531 303.000 236.356" fill="none" stroke="#d44c1e" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="123" cy="102" r="7" fill="#162f52" stroke="#fff" stroke-width="2.7"/>
+    <circle cx="123" cy="370.712" r="7" fill="#162f52" stroke="#fff" stroke-width="2.7"/>
+    <text x="98" y="109" font-size="22" fill="#193253" text-anchor="middle" font-weight="bold">Q</text>
+    <text x="98" y="377.712" font-size="22" fill="#193253" text-anchor="middle" font-weight="bold">P</text>
+    <rect x="507" y="111" width="512" height="256" fill="#edf3fb" stroke="#8099b9" stroke-width="1.6"/>
+    <path d="M571 111L571 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M635 111L635 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M699 111L699 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M763 111L763 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M827 111L827 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M891 111L891 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M955 111L955 367" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 175L1019 175" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 239L1019 239" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 303L1019 303" fill="none" stroke="#c8d6e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 111L1019 111" fill="none" stroke="#8099b9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 111L507 367" fill="none" stroke="#215bbe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 367L1019 111" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M507 367L1019 111" fill="none" stroke="#d44c1e" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="507" cy="111" r="7" fill="#162f52" stroke="#fff" stroke-width="2.7"/>
+    <circle cx="1019" cy="111" r="7" fill="#162f52" stroke="#fff" stroke-width="2.7"/>
+    <circle cx="507" cy="367" r="7" fill="#162f52" stroke="#fff" stroke-width="2.7"/>
+    <text x="507" y="91" font-size="22" fill="#193253" text-anchor="middle" font-weight="bold">Q</text>
+    <text x="1019" y="91" font-size="22" fill="#193253" text-anchor="middle" font-weight="bold">Q</text>
+    <text x="486" y="374" font-size="22" fill="#193253" text-anchor="middle" font-weight="bold">P</text>
+    <text x="487" y="118" font-size="20" fill="#526c8b" text-anchor="end">2π</text>
+    <text x="487" y="246" font-size="20" fill="#526c8b" text-anchor="end">π</text>
+    <text x="507" y="398" font-size="19" fill="#526c8b" text-anchor="middle">0</text>
+    <text x="763" y="398" font-size="19" fill="#526c8b" text-anchor="middle">2π</text>
+    <text x="1019" y="398" font-size="19" fill="#526c8b" text-anchor="middle">4π</text>
+    <text x="763" y="440" font-size="20" fill="#526c8b" text-anchor="middle">Distance around the cylinder</text>
+    <text x="442" y="239" font-size="19" fill="#526c8b" text-anchor="middle" transform="rotate(-90 442 239)">Height</text>
+    <path d="M67 437L102 437" fill="none" stroke="#d44c1e" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="115" y="443" font-size="19" fill="#193253" text-anchor="start">Helix</text>
+    <path d="M192 437L227 437" fill="none" stroke="#215bbe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="240" y="443" font-size="19" fill="#193253" text-anchor="start">Vertical path</text>
+  </g>
+</svg>

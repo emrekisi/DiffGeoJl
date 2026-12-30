@@ -1,0 +1,27 @@
+# Local Julia environments and test output
+/Manifest*.toml
+/JuliaManifest*.toml
+/docs/build/
+/coverage/
+*.jl.cov
+*.jl.mem
+*.lcov
+# Local sources, notes and editor state
+*.[pP][dD][fF]
+*.epub
+*.djvu
+*.zip
+*.docx
+.obsidian/
+.trash/
+references/
+Library/
+_assets/
+_system/
+Manuscript/
+Topics/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
