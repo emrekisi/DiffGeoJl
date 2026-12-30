@@ -6,3 +6,9 @@
 *.svg text eol=lf
 *.toml text eol=lf
 *.yml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.woff2 binary

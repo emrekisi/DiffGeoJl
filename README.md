@@ -2,11 +2,40 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-DiffGeoJl aims to give researchers and students a free, open-source way to compute and visualize the geometry of parametrized curves and surfaces. Each calculation will document its assumptions, sign conventions and mathematical source, with an example that can be checked independently.
+[Interactive explorer](https://emrekisi.github.io/DiffGeoJl/) · [Julia guide](m0/README.md) · [Mathematical examples](docs/requests) · [Tests](m0/test)
 
-> **Project status** — Research and design. There is no installable package yet. The example below runs in Julia with the standard library alone.
+DiffGeoJl studies parametrized curves and surfaces in Euclidean three-space. Each symbolic calculation keeps its domain restrictions alongside the formula. For example, cancelling $t/t$ in a curve must preserve the exclusion at $t = 0$.
+
+**Status** — M0Trial 0.0.2 is an experimental Julia project. It implements speed, curvature, torsion, the metric, area density, Gaussian curvature and Christoffel symbols. The API, package name and licensing arrangements are provisional. This prototype is unregistered. Use trusted local inputs only.
+
+## Run the prototype
+
+Use Julia 1.12 (tested with 1.12.1). From the repository root, run
+
+```sh
+julia --startup-file=no --project=m0 -e "using Pkg; Pkg.instantiate()"
+julia --startup-file=no --project=m0 m0/examples/tour.jl
+julia --startup-file=no --project=m0 m0/test/runtests.jl
+```
+
+The [limitations](m0/README.md#limitations) include three identities that the algebra cannot yet prove. The test suite records them as known failures.
+
+## Explore the geometry
+
+[Move a point to a pole](https://emrekisi.github.io/DiffGeoJl/) of the sphere of radius two. The polar parametrization loses rank. In a graph chart at the same pole the Gaussian curvature is $1/4$. Try the helix under two torsion signs, change the speed along a circle or examine the gap in a punctured line.
+
+The site displays saved Julia samples. To reproduce them, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
+
+```sh
+julia --startup-file=no --project=m0 m0/scripts/archive.jl run docs/requests/sphere.toml sphere.archive.toml
+julia --startup-file=no --project=m0 m0/scripts/archive.jl replay sphere.archive.toml
+```
+
+To check all seven requests against the published data and analytical controls, run `python tools/build_plates.py` with Python 3.11+ and Julia 1.12.1. Use `--write` to regenerate the saved data after reviewing changes. The site uses local SVG drawings and bundled [Newsreader](docs/fonts/newsreader-LICENSE.txt) and [IBM Plex Sans](docs/fonts/ibm-plex-sans-LICENSE.txt) fonts.
 
 ## A helix can be a geodesic
+
+This analytical example illustrates a future geodesic calculation. M0 computes the space curvature and torsion.
 
 Consider one turn of the helix $\gamma(t) = (2\cos t, 2\sin t, t)$ for $0 \le t \le 2\pi$. It bends in space, yet its geodesic curvature on the cylinder is zero. Unrolling the cylinder sends the helix to the straight line $(2t,t)$.
 
@@ -39,7 +68,7 @@ println("Helix checks passed at all 17 points.")
 
 Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the curvature is zero, but the Frenet frame and the torsion formula above are undefined.
 
-**Why the sign matters.** With $B = T \times N$ and arc length $s$, this example uses $dB/ds = -\tau N$. With do Carmo’s convention, $dB/ds = \tau N$, the same helix has torsion $-1/5$. The package default is still open.
+**Why the sign matters.** With $B = T \times N$ and arc length $s$, this example uses $dB/ds = -\tau N$. With do Carmo’s convention, $dB/ds = \tau N$, the same helix has torsion $-1/5$. M0 uses do Carmo’s sign by default. Pass `torsion=:C3` to `curve` to reproduce the positive sign above.
 
 ## Planned scope
 
@@ -50,7 +79,7 @@ Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the
 | Differential equations | Geodesics, parallel transport and Jacobi fields | Unrolled cylinder and great circles on a sphere |
 | 3D visualization | Curves, moving frames, surface patches and geodesics | Compare a computed trajectory with an analytical path |
 
-The first milestone is to reproduce the line, circle and helix cases under regular changes of parameter. The core geometry calculations should work independently of the optional differential equation and plotting tools.
+The next milestone focuses on arc length, regular parameter changes and Frenet frames. Differential equation solvers, general 3D plotting and a web interface for user-defined symbolic input are planned.
 
 ## Contributing a mathematical example
 
