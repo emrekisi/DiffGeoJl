@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "bee188577241ce90a001b4249150b88aefd172b8"
+project_hash = "47d0cdb7f78b3258fb29f250cd3b7a9ddaa51301"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "8be2ae325471fc20b11c27bb34b518541d07dd3a"
@@ -172,6 +172,13 @@ deps = ["M0Trial", "MultivariatePolynomials", "PrecompileTools"]
 path = "."
 uuid = "4726a1e7-2312-4db4-a76d-c5aa2eefb409"
 version = "0.1.0-DEV"
+
+    [deps.DiffGeoJl.extensions]
+    DiffGeoJlOrdinaryDiffEqCoreExt = ["OrdinaryDiffEqCore", "SciMLBase"]
+
+    [deps.DiffGeoJl.weakdeps]
+    OrdinaryDiffEqCore = "bbf590c4-e513-4bbe-9b18-05decba2e5d8"
+    SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 
 [[deps.DiffRules]]
 deps = ["IrrationalConstants", "LogExpFunctions", "NaNMath", "Random", "SpecialFunctions"]

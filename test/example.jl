@@ -1,13 +1,6 @@
 include("setup.jl")
 
-"Printed output of a script, run in a module of its own."
-function printed(path)
-    mktemp() do file, io
-        redirect_stdout(() -> Base.include(Module(:Example), path), io)
-        flush(io)
-        read(file, String)
-    end
-end
+include("script_setup.jl")
 
 "Statements that each script prints, in this order."
 const PRINTED = (
@@ -51,13 +44,23 @@ const PRINTED = (
     "e = 0\n  exact: rank_deficient", "exact: rank_two (point inside the declared domain); floating point: resolved_rank_two",
     "e = 1/1000000000000000000\n  exact: rank_two (point inside the declared domain); floating point: unresolved",
     "Gamma^2_11 = 2*a", "Gaussian curvature = 0   [valid_on_domain]", "g = [1, 0; 0, 1]   [conditional]",
-    "undefined (requires u != 0, denominator of u/u)"))
+    "undefined (requires u != 0, denominator of u/u)"),
+"equations.jl" => (
+    "if a != 0: y(t) = y0*exp(a*t) + b*(exp(a*t) - 1)/a   [verified]", "if a = 0: y(t) = y0 + b*t   [verified]",
+    "y(t) = 1/2*(1 + 3*exp(-2*t))   [verified]", "Exact solution of y' = 0*y + 1, y(0) = 2   [verified]\n         y(t) = 2 + t   [verified]",
+    "-> valid, 5", "-> undecided (a = 0 or not)", "in Float64 for a = 1e-18:  0.0",
+    "a = 1/1000000000000000000    y(1) = 1.0   valid", "a = 0                        y(1) = 1.0   valid", "a = -1/1000000000000000000   y(1) = 1.0   valid",
+    "Exact solution of y' = y^2, y(0) = 1   [unsupported]", "its derivative with respect to y is 2*y",
+    "1 - t != 0 [contradicted, input] fails at t = 1", "Solution check for t in (-inf, 1)   [verified]",
+    "residual zero for 2 of 2 equations", "d/dt of p^2 + q^2 = 0   [valid_on_domain]", "p' = q: residual -2*sin(t)   [nonzero]", "reason: a residual is not zero",
+    "u'' - cos(u)*sin(u)*v'^2 = 0", "v'' + 2*cos(u)/sin(u)*u'*v' = 0", "d/dt of du^2 + sin(u)^2*dv^2 = 0", "d/dt of sin(u)^2*dv = 0",
+    "Solution check for t in [0, pi/2]   [verified]", "Solution check for t in [0, pi/2]   [refuted]", "residual -1/4*sqrt(3)   [nonzero]",
+    "note: a geodesic only if the initial velocity (c/R, d) is not zero", "Solution check for t in (-inf, inf)   [verified]\n         u(t) = u0 + c/R*t",
+    "note: the initial velocity is zero. The solution is a constant point",
+    "v(t) = d*t - a*b^2*t^2", "residual zero for 4 of 4 initial values", "dv' = -2*a*du^2: residual 2*a*b^2   [nonzero]",
+    "Solution check for t in [0, pi]   [verified]", "Solution check for t in [0, 2*pi]   [conditional]", "[contradicted, domain] fails at t = 2*pi",
+    "(u = 0 must lie in (0, pi))", "(v = 2*pi must lie in (0, 2*pi))"))
 
 @testset "$name" for (name, lines) in PRINTED
-    out = printed(joinpath(@__DIR__, "..", "examples", name)); place = 1
-    for line in lines
-        r = findnext(line, out, place)
-        @test r !== nothing
-        r === nothing ? println("missing: ", line) : (place = last(r) + 1)
-    end
+    check_script(name, lines)
 end

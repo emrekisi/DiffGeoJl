@@ -449,6 +449,34 @@ function sample(q::Quantity, points; constants=Dict{Symbol,Any}(), T::Type{<:Abs
 end
 
 # ---- statements ----
+"""
+Add relations to a context, with factors from `factors`. `assumed` marks the relations between
+constants. The hypotheses must not contradict each other, and both sides must be defined.
+"""
+function add_hypotheses!(c::Ctx, relations, assumed, limits)
+    try
+        for (r, given) in zip(relations, assumed)
+            foreach(e -> M0.check_size(e, limits), (r.lhs, r.rhs))
+            x = normal(c, r.lhs - r.rhs)                        # M0 asks for the factors of num * den and their signs
+            (k1, over), (k2, under) = coprime_factors(c, x.num), coprime_factors(c, x.den)
+            fs = [over; under]; foreach(((b, _),) -> sign_set(c, b), fs)
+            c.factors[M0.mul(x.num, x.den)] = (k1 * k2, fs)
+            sound(() -> M0.add_fact!(c, r, (given ? "assumption " : "domain ") * text(r), given))
+        end
+        for f in c.facts
+            sign_set(c, f.poly)[1] == 0x00 && throw(ProblemError("contradictory hypotheses near $(f.label)"))
+        end
+        for r in relations, e in (r.lhs, r.rhs), k in input_conditions(e)
+            s = sign_set(c, k.expr)[1]
+            s != 0x00 && s & ~M0.REQUIRED[k.relation] == 0x00 ||
+                throw(ProblemError("a bound or hypothesis is not known to be defined: $(text(k.expr)) must be $(k.relation)"))
+        end
+    catch e
+        e isa UndefinedExpression && throw(ProblemError("a bound or hypothesis is undefined: $(e.msg)"))
+        rethrow()
+    end
+    nothing
+end
 const MAX_GIVEN = 20            # terms. A longer hypothesis is not left to the polynomial library.
 "The number of terms of a hypothesis written as one fraction. One that is not defined counts as short, and M0 reports it."
 hypothesis_terms(r::Relation) =
@@ -486,28 +514,7 @@ function statement(kind, parameters, components, domain; assumptions=Relation[],
     end
     any(late) || return p
     c = p.ctx
-    try
-        for k in findall(late)
-            r = given[k]; assumed = k <= n
-            foreach(e -> M0.check_size(e, limits), (r.lhs, r.rhs))
-            x = normal(c, r.lhs - r.rhs)                        # M0 asks for the factors of num * den and their signs
-            (k1, over), (k2, under) = coprime_factors(c, x.num), coprime_factors(c, x.den)
-            fs = [over; under]; foreach(((b, _),) -> sign_set(c, b), fs)
-            c.factors[M0.mul(x.num, x.den)] = (k1 * k2, fs)
-            sound(() -> M0.add_fact!(c, r, (assumed ? "assumption " : "domain ") * text(r), assumed))
-        end
-        for f in c.facts
-            sign_set(c, f.poly)[1] == 0x00 && throw(ProblemError("contradictory hypotheses near $(f.label)"))
-        end
-        for r in given[late], e in (r.lhs, r.rhs), k in input_conditions(e)
-            s = sign_set(c, k.expr)[1]
-            s != 0x00 && s & ~M0.REQUIRED[k.relation] == 0x00 ||
-                throw(ProblemError("a bound or hypothesis is not known to be defined: $(text(k.expr)) must be $(k.relation)"))
-        end
-    catch e
-        e isa UndefinedExpression && throw(ProblemError("a bound or hypothesis is undefined: $(e.msg)"))
-        rethrow()
-    end
+    add_hypotheses!(c, given[late], findall(late) .<= n, limits)
     Problem(p.kind, p.parameters, p.constants, p.components, p.domain, Tuple(given[n+1:end]), Tuple(given[1:n]), p.torsion, c, p.cache)
 end
 const NO_STATEMENT = Union{ProblemError,LimitError}

@@ -2,19 +2,25 @@
     DiffGeoJl
 
 Exact differential geometry of parametrized curves in the Euclidean plane and in
-Euclidean three-space (milestone M1) and of parametrized surface patches in
-Euclidean three-space (milestone M2). Every result keeps the domain and the
-hypotheses it needs. The module name and the API are provisional.
+Euclidean three-space (milestone M1), of parametrized surface patches in
+Euclidean three-space (milestone M2), and explicit first-order systems with the
+geodesic equations of a patch (milestone M3). Every result keeps the domain and
+the hypotheses it needs. The module name and the API are provisional.
 
 The expression trees, conditions and sign rules come from the M0 prototype in
 `m0/`, loaded as the package `M0Trial`. This module adds moving frames, arc
 length, changes of parameter, both fundamental forms, the shape operator,
-principal curvatures and the Christoffel symbols.
+principal curvatures, the Christoffel symbols, initial value problems and the
+check of their solutions.
+
+Everything above is exact and needs no numerical solver. `numerical_solution`
+integrates a system on request. It works after a package such as
+OrdinaryDiffEqTsit5 has been loaded, through an extension of this package.
 
 Formulas follow M. P. do Carmo, Differential Geometry of Curves and Surfaces,
 revised and updated 2nd ed., Dover, 2016, ISBN 978-0-486-80699-0. Each operation
-gives its location. See `M1.md` for the guide to curves and `M2.md` for the guide
-to surfaces.
+gives its location. The guides are `M1.md` for curves, `M2.md` for surfaces and
+`M3.md` for differential equations.
 """
 module DiffGeoJl
 
@@ -47,6 +53,10 @@ include("surfaces.jl")
 include("forms.jl")
 include("principal.jl")
 include("charts.jl")
+include("systems.jl")
+include("scalar.jl")
+include("geodesics.jl")
+include("trajectories.jl")
 
 export Ex, var, num, PI, text, parse_expression, parse_relation, Relation, Interval,
     open_interval, closed_interval, real_line, Quantity, Condition, PointResult,
@@ -63,7 +73,12 @@ export Ex, var, num, PI, text, parse_expression, parse_relation, Relation, Inter
     partial_derivative, differential, metric, area_density, unit_normal, TangentPlane, tangent_plane,
     rank_at, RankReport, second_form, shape_operator, normal_curvature, gaussian_curvature,
     mean_curvature, mean_curvature_vector, PrincipalCurvatures, PrincipalSpace, PrincipalPoint,
-    principal_curvatures, christoffel, ChartChange, surface_identities, SurfaceReport, surface_report
+    principal_curvatures, christoffel, ChartChange, surface_identities, SurfaceReport, surface_report,
+    FirstOrderSystem, first_order_system, unknowns, rates, derivative_along, InitialValueProblem, initial_value_problem,
+    SolutionCheck, Residual, check_solution, ExactSolution, SolutionBranch, exact_solution,
+    GeodesicEquations, geodesic_equations, geodesic_problem, squared_speed,
+    numerical_solution, NumericalSolution, TrajectoryPoint, TrajectorySample, DomainExit, DomainBoundary, SolverReport,
+    evaluate_along, compare_along, TrajectoryComparison
 
 # Compile the common paths once at installation, which shortens the first call.
 @compile_workload begin
@@ -89,6 +104,15 @@ export Ex, var, num, PI, text, parse_expression, parse_relation, Relation, Inter
         print(io, k, evaluate_at(k, x...), evaluate_at(shape_operator(q), x...), rank_at(q, x...), tangent_plane(q))
         equivalent(normal_curvature(q, (1, 0)), 0)
         print(io, reparametrize(p, (v, u), :v => open_interval(0, PI), :u => i; normal=:kept))
+    end
+    let t = var(:t), y = var(:y), a = var(:a), b = var(:b), u = var(:u), v = var(:v), i = real_line()
+        q = initial_value_problem(first_order_system([a * y + b], :t => i, :y => i; constants=[:a, :b]), :t => 0, :y => 2)
+        r = exact_solution(q); io = IOBuffer(); print(io, q, r, evaluate_at(r, :t => 1, :a => 0, :b => 3))
+        sample(r, [0, 1]; constants=(:a => 1 // 10^18, :b => 1))
+        s = surface([sin(u) * cos(v), sin(u) * sin(v), cos(u)], :u => open_interval(0, PI), :v => open_interval(0, 2PI))
+        e = geodesic_equations(s); z = geodesic_problem(e, (0, 1), :u => PI / 2, :v => PI)
+        print(io, e, z, derivative_along(e.system, squared_speed(e)), check_solution(z, :u => PI / 2, :v => PI + t))
+        integration_plan(z, 1, (1,), Float64)
     end
 end
 

@@ -2,29 +2,19 @@ include("setup.jl")
 
 # The guides are checked against the package: each REPL session is typed in again, links must
 # lead somewhere, and every public name needs a help text and a place in one of the guides.
-const ROOT = joinpath(@__DIR__, "..")
-page(name) = replace(read(joinpath(ROOT, name), String), "\r\n" => "\n")
-const GUIDES = ["M1.md" => page("M1.md"), "M2.md" => page("M2.md")]
-
-"Pairs of input and printed result. Lines indented by seven spaces continue an input."
-function sessions(text)
-    out = Pair{String,String}[]
-    for block in eachmatch(r"```julia-repl\n(.*?)```"s, text), part in split(block[1], "julia> "; keepempty=false)
-        lines = split(rstrip(part), '\n')
-        n = something(findfirst(l -> !startswith(l, " "^7), lines[2:end]), length(lines))
-        push!(out, join(lines[1:n], '\n') => join(lines[n+1:end], '\n'))
-    end
-    out
-end
+include("guide_setup.jl")
+const GUIDES = [name => page(name) for name in ("M1.md", "M2.md", "M3.md")]
 
 @testset "sessions of $name" for (name, text) in GUIDES
-    m = Module(:Guide)
-    @test length(sessions(text)) > 15
-    for (input, printed) in sessions(text)
-        x = include_string(m, input)
-        shown = x === nothing || endswith(input, ";") ? "" : repr(MIME"text/plain"(), x)
-        @test shown == printed
-    end
+    typed = collect(Iterators.takewhile(p -> p.first != NEEDS_SOLVER, sessions(text)))
+    @test length(typed) > 15
+    check_sessions(typed)
+end
+
+@testset "sessions of README.md" begin
+    typed = sessions(page("README.md"))
+    @test !isempty(typed)
+    check_sessions(typed)
 end
 
 "The anchor that a heading gets on GitHub."

@@ -309,7 +309,7 @@ function strong_sign(p::Problem, e::Ex; want::UInt8=0x00)::M0.Signs
     f.set & s[1] == s[1] ? s : (f.set & s[1], isempty(f.why) ? s[2] : [f.why])
 end
 function finding(p::Problem, e::Ex, want::UInt8)
-    length(p.parameters) == 2 && return patch_finding(p, e, want)
+    length(p.parameters) > 1 && return patch_finding(p, e, want)
     c = p.ctx; t = only(p.parameters); i = only(p.domain)
     r = normal(c, e)
     u = rational_polynomial(c, r.num, t)

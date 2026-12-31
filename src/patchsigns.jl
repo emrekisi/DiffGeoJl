@@ -1,5 +1,5 @@
-# Conditions on a surface patch. M0 decides first. These rules look only at what it left
-# open.
+# Conditions on a surface patch or on the domain of a system. M0 decides first. These rules
+# look only at what it left open.
 #
 #   R5  A + B w for w = sin(x) or cos(x) lies between A - B and A + B, because it is
 #       linear in w and -1 <= w <= 1. If both ends are positive, so is the value. In the
@@ -8,31 +8,29 @@
 #   R7  A z^2 + B z + C = A (z + B/(2A))^2 + (4AC - B^2)/(4A) has the sign of A if
 #       4AC - B^2 > 0. If 4AC - B^2 >= 0, it can only have that sign or vanish.
 #
-# A condition often contains only one of the two parameters. It is then examined on the
-# interval of that parameter by the rules R1 to R4 of `realline.jl`. A sign proved there
-# holds on the patch. A point where it fails counts only if it extends to a point of the
-# patch.
+# A condition often contains only one of the parameters. It is then examined on the interval
+# of that parameter by the rules R1 to R4 of `realline.jl`. A sign proved there holds on the
+# patch. A point where it fails counts only if it extends to a point of the patch.
 
 """
 The statement for a patch, reduced to the only parameter that occurs in `e`, or nothing if
-both occur. It keeps the hypotheses of the patch and the joint inequalities in that
+there are more. It keeps the hypotheses of the patch and the joint inequalities in that
 parameter alone, so its interval contains every value that occurs on the patch.
 """
 function one_parameter(p::Problem, e::Ex)
     k = findall(in(variables(e)), collect(p.parameters))
-    length(k) == 2 && return nothing
+    length(k) > 1 && return nothing
     k = isempty(k) ? 1 : k[1]
-    other = p.parameters[3-k]
-    joint = Tuple(r for r in p.joint if !(other in variables(r.lhs)) && !(other in variables(r.rhs)))
+    others = setdiff(p.parameters, (p.parameters[k],))
+    joint = Tuple(r for r in p.joint if isdisjoint(union(variables(r.lhs), variables(r.rhs)), others))
     Problem(:curve, (p.parameters[k],), p.constants, p.components, (p.domain[k],), joint, p.assumptions,
         p.torsion, p.ctx, Dict{Symbol,Any}())
 end
 "Is `t = x` the coordinate of some point of the declared domain?"
 function occurs(p::Problem, t::Symbol, x::Ex)
     isempty(p.joint) && return true
-    length(p.parameters) == 1 && return membership(p, Dict(t => x)) === :inside
-    other = only(setdiff(p.parameters, (t,)))
-    any(y -> membership(p, Dict(t => x, other => y)) === :inside, trial_values(p, other))
+    others = setdiff(p.parameters, (t,)); values = Iterators.product(trial_values.(Ref(p), others)...)
+    any(ys -> membership(p, Dict(t => x, (o => y for (o, y) in zip(others, ys))...)) === :inside, Iterators.take(values, 150))
 end
 function patch_finding(p::Problem, e::Ex, want::UInt8)
     c = p.ctx; q = one_parameter(p, e)

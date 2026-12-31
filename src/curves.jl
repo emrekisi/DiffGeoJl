@@ -107,6 +107,11 @@ function specialized(p::Problem, values)
     env, rest = constant_values(p, values)
     isempty(env) && return p
     f(e) = substitute(e, env)
+    restated(p; components=f.(p.components), domain=map_interval.(f, p.domain), constants=rest,
+        assumptions=remaining_assumptions(f, p), joint=map_relation.(f, p.joint))
+end
+"The assumptions after the substitution `f`, without those that have become true statements about numbers."
+function remaining_assumptions(f, p::Problem)
     assumptions = Relation[]
     for r in p.assumptions
         q = map_relation(f, r)
@@ -117,8 +122,7 @@ function specialized(p::Problem, values)
         end
         push!(assumptions, q)
     end
-    restated(p; components=f.(p.components), domain=map_interval.(f, p.domain), constants=rest,
-        assumptions, joint=map_relation.(f, p.joint))
+    assumptions
 end
 
 """
