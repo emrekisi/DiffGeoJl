@@ -59,10 +59,11 @@ function Base.show(io::IO, c::Curve)
     isempty(p.assumptions) || print(io, ", assuming ", join(text.(p.assumptions), ", "))
 end
 
-"The same statement with some parts replaced."
-restated(p::Problem; parameter=only(p.parameters), components=p.components, domain=only(p.domain),
-         constants=p.constants, assumptions=p.assumptions, joint=p.joint, torsion=p.torsion) =
-    statement(:curve, [parameter], components, [domain]; constants, assumptions, joint, torsion, limits=WIDE)
+"The same statement with some parts replaced. `domain` is an interval, or a list of two for a surface patch."
+restated(p::Problem; components=p.components, domain=p.domain, constants=p.constants,
+         assumptions=p.assumptions, joint=p.joint, torsion=p.torsion) =
+    statement(p.kind, p.parameters, components, domain isa Interval ? (domain,) : domain;
+        constants, assumptions, joint, torsion, limits=WIDE)
 
 "The same statement and caches, read with another torsion convention."
 function with_convention(p::Problem, convention::Symbol)
@@ -101,10 +102,10 @@ end
 The curve with constants replaced by exact values. The values must satisfy the
 assumptions. An assumption that has become a true statement about numbers is dropped.
 """
-function specialize(c::Curve, values::Pair...)
-    p = c.problem
+specialize(c::Curve, values::Pair...) = Curve(specialized(c.problem, values), c.dimension)
+function specialized(p::Problem, values)
     env, rest = constant_values(p, values)
-    isempty(env) && return c
+    isempty(env) && return p
     f(e) = substitute(e, env)
     assumptions = Relation[]
     for r in p.assumptions
@@ -116,8 +117,8 @@ function specialize(c::Curve, values::Pair...)
         end
         push!(assumptions, q)
     end
-    Curve(restated(p; components=f.(p.components), domain=map_interval(f, domain(c)), constants=rest,
-        assumptions, joint=map_relation.(f, p.joint)), c.dimension)
+    restated(p; components=f.(p.components), domain=map_interval.(f, p.domain), constants=rest,
+        assumptions, joint=map_relation.(f, p.joint))
 end
 
 """
@@ -127,17 +128,20 @@ The same curve on a smaller interval. The new interval must be known to lie
 inside the declared one.
 """
 function restrict(c::Curve, i::Interval)
-    old = domain(c)
+    check_inside(c.problem.ctx, i, domain(c))
+    Curve(restated(c.problem; domain=i), c.dimension)
+end
+"Throw an error unless the interval `i` is known to lie inside `old`."
+function check_inside(c::Ctx, i::Interval, old::Interval)
     function inside(new, was, new_open, was_open, outward)
         was === nothing && return true
         new === nothing && return false
-        s = sign_set(c.problem.ctx, outward(new, was))[1]
+        s = sign_set(c, outward(new, was))[1]
         s & NEG == 0 && (s & ZERO == 0 || new_open || !was_open)
     end
     inside(i.lo, old.lo, i.lo_open, old.lo_open, (x, y) -> x - y) &&
         inside(i.hi, old.hi, i.hi_open, old.hi_open, (x, y) -> y - x) ||
         throw(ProblemError("the interval $(text(i)) is not known to lie inside $(text(old))"))
-    Curve(restated(c.problem; domain=i), c.dimension)
 end
 
 """

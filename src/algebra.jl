@@ -349,13 +349,7 @@ values are tried, as in `M0.find_witness`.
 """
 function find_witness(p::Problem, r::Requirement, reduced::Ex; budget=150)
     c = p.ctx; names = sort!(collect(variables(reduced)))
-    function simple(v)
-        i = get(c.bounds, v, nothing)
-        ends = i === nothing ? Ex[] : Ex[x for x in (i.lo, i.hi) if x !== nothing]
-        length(ends) == 2 && push!(ends, (ends[1] + ends[2]) / 2)
-        unique(Ex[num(0); ends; num(1); num(-1); (v in p.parameters ? Ex[PI / 2, PI, -PI / 2] : Ex[])])
-    end
-    for xs in Iterators.take(Iterators.product(simple.(names)...), budget)
+    for xs in Iterators.take(Iterators.product(trial_values.(Ref(p), names)...), budget)
         pt = M0.Point(zip(names, xs)); at(e) = substitute(e, pt)
         inside = all(M0.domain_relations(p)) do q               # relations without these names are not tested
             vs = union(variables(q.lhs), variables(q.rhs))
@@ -367,8 +361,16 @@ function find_witness(p::Problem, r::Requirement, reduced::Ex; budget=150)
     end
     nothing
 end
+"A few simple values for the name `v`. They need not lie in the domain."
+function trial_values(p::Problem, v::Symbol)
+    i = get(p.ctx.bounds, v, nothing)
+    ends = i === nothing ? Ex[] : Ex[x for x in (i.lo, i.hi) if x !== nothing]
+    length(ends) == 2 && push!(ends, (ends[1] + ends[2]) / 2)
+    unique(Ex[num(0); ends; num(1); num(-1); (v in p.parameters ? Ex[PI / 2, PI, -PI / 2] : Ex[])])
+end
 "Conditions with the same reduced form are equivalent on the domain. One of them is enough."
 condition_key(k::Condition) = (k.requirement.relation, text(k.reduced), k.requirement.necessary)
+const UNSIMPLIFIED = "formula left unsimplified: "
 """
 As `M0.finish`, with the algebra of this file. The formula is kept as it was built if
 its normal form is beyond the limits, or long and longer than the formula.
@@ -382,7 +384,7 @@ function finish(p::Problem, name, reqs, value; convention="")::Quantity
             "fails everywhere: $(text(ks[i])) ($(brief(ks[i].requirement.detail)))")
     end
     status = all(holds, ks) ? :valid_on_domain : :conditional
-    raw = value(); kept(why) = result(status, raw, (), "formula left unsimplified: " * why)
+    raw = value(); kept(why) = result(status, raw, (), UNSIMPLIFIED * why)
     try
         r = normal(c, raw)
         outgrows(c, r, raw) ? kept("its normal form is longer") : result(status, rat_ex(c, r), Tuple(r.why), "")
@@ -447,24 +449,65 @@ function sample(q::Quantity, points; constants=Dict{Symbol,Any}(), T::Type{<:Abs
 end
 
 # ---- statements ----
+const MAX_GIVEN = 20            # terms. A longer hypothesis is not left to the polynomial library.
+"The number of terms of a hypothesis written as one fraction. One that is not defined counts as short, and M0 reports it."
+hypothesis_terms(r::Relation) =
+    within_limits(() -> defined(() -> (c = Ctx(); term_count(c, normal(c, r.lhs - r.rhs))), 0), _ -> typemax(Int))
 """
-A statement of M0. If the library cannot factorize a joint inequality, M0 first
-checks its two sides in a relation that is always true. The inequality is then
-added to the hypotheses with repaired factors.
+A statement of M0. For every hypothesis M0 factorizes a polynomial with its library, which
+can fail and, for a long polynomial in several names, can run for minutes. Long hypotheses,
+and on a patch all that contain a parameter, are therefore added here, with factors from
+`factors`. In their place M0 sees a relation in the same names that is always true, so it
+still checks the rest of the statement. A bound such as `a > 2` always stays with M0, which
+uses it for enclosures, too.
+
+There is a second attempt in two cases. If the library fails on one of the others, only the
+shortest are left to it. If M0 refuses the statement, it gets to see the long hypotheses
+between constants, because an interval such as (0, sqrt(e)) can depend on one.
 """
-function statement(kind, parameters, components, domain; joint=Relation[], kw...)::Problem
-    build(rs) = Problem(kind, parameters, components, domain; joint=rs, kw...)
-    try return build(joint) catch e
-        from_library(e) || rethrow()
+function statement(kind, parameters, components, domain; assumptions=Relation[], joint=Relation[], limits=M0.LIMITS, kw...)::Problem
+    given = [collect(Relation, assumptions); collect(Relation, joint)]; n = length(assumptions)
+    names(r) = union(variables(r.lhs), variables(r.rhs))
+    is_bound(r) = any(((x, y),) -> x.head === :var && isempty(variables(y)), ((r.lhs, r.rhs), (r.rhs, r.lhs)))
+    stand_in(r) = (e = reduce(+, var.(sort!(collect(names(r)))); init=num(0)); Relation(e, :!=, e + 1))
+    on_parameters(r) = kind === :surface && !isdisjoint(names(r), parameters)
+    longer_than(size) = Bool[on_parameters(r) || !is_bound(r) && hypothesis_terms(r) > size for r in given]
+    function start(late)
+        seen = Relation[l ? stand_in(r) : r for (r, l) in zip(given, late)]
+        Problem(kind, parameters, components, domain; assumptions=seen[1:n], joint=seen[n+1:end], limits, kw...)
     end
-    p = sound(() -> build(Relation[Relation(e, :!=, e + 1) for r in joint for e in (r.lhs, r.rhs)])); c = p.ctx
-    for r in joint
-        n = normal(c, r.lhs - r.rhs); sign_set(c, M0.mul(n.num, n.den))
-        sound(() -> M0.add_fact!(c, r, "domain " * text(r), false))
+    late = longer_than(MAX_GIVEN)
+    p = try start(late) catch e
+        e isa ProblemError || from_library(e) || rethrow()
+        again = longer_than(e isa ProblemError ? typemax(Int) : 3)      # a > b has three terms with its denominator 1
+        e isa ProblemError && again == late && rethrow()
+        late = again
+        sound(() -> start(again))
     end
-    for f in c.facts
-        sign_set(c, f.poly)[1] == 0x00 && throw(ProblemError("contradictory hypotheses near $(f.label)"))
+    any(late) || return p
+    c = p.ctx
+    try
+        for k in findall(late)
+            r = given[k]; assumed = k <= n
+            foreach(e -> M0.check_size(e, limits), (r.lhs, r.rhs))
+            x = normal(c, r.lhs - r.rhs)                        # M0 asks for the factors of num * den and their signs
+            (k1, over), (k2, under) = coprime_factors(c, x.num), coprime_factors(c, x.den)
+            fs = [over; under]; foreach(((b, _),) -> sign_set(c, b), fs)
+            c.factors[M0.mul(x.num, x.den)] = (k1 * k2, fs)
+            sound(() -> M0.add_fact!(c, r, (assumed ? "assumption " : "domain ") * text(r), assumed))
+        end
+        for f in c.facts
+            sign_set(c, f.poly)[1] == 0x00 && throw(ProblemError("contradictory hypotheses near $(f.label)"))
+        end
+        for r in given[late], e in (r.lhs, r.rhs), k in input_conditions(e)
+            s = sign_set(c, k.expr)[1]
+            s != 0x00 && s & ~M0.REQUIRED[k.relation] == 0x00 ||
+                throw(ProblemError("a bound or hypothesis is not known to be defined: $(text(k.expr)) must be $(k.relation)"))
+        end
+    catch e
+        e isa UndefinedExpression && throw(ProblemError("a bound or hypothesis is undefined: $(e.msg)"))
+        rethrow()
     end
-    Problem(p.kind, p.parameters, p.constants, p.components, p.domain, Tuple(joint), p.assumptions, p.torsion, c, p.cache)
+    Problem(p.kind, p.parameters, p.constants, p.components, p.domain, Tuple(given[n+1:end]), Tuple(given[1:n]), p.torsion, c, p.cache)
 end
 const NO_STATEMENT = Union{ProblemError,LimitError}

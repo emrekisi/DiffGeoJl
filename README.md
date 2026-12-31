@@ -2,31 +2,34 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-[Julia guide](M1.md) · [Curve examples](examples/curves.jl) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
+[Guide to curves](M1.md) · [Guide to surfaces](M2.md) · [Examples](examples) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
 
 DiffGeoJl studies parametrized curves and surfaces in Euclidean three-space. Each symbolic calculation keeps its domain restrictions alongside the formula. For example, cancelling $t/t$ in a curve must preserve the exclusion at $t = 0$.
 
-**Current milestone — M1.** The Julia project at the repository root computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length for plane and space curves. You can change the parameter, compare torsion conventions and request bounds when a length remains a formal integral. See the [scope and limitations](M1.md#limitations).
+**Current milestone — M2.** The Julia project at the repository root covers curves and surface patches. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
 
 DiffGeoJl 0.1.0-DEV is unregistered. The package name, API and licence are provisional. Use trusted local inputs only.
 
-## Run the curve examples
+## Run the examples
 
 Use Julia 1.12 (tested with 1.12.1). From the repository root, run
 
 ```sh
 julia --startup-file=no --project=. -e "using Pkg; Pkg.instantiate()"
 julia --startup-file=no --project=. examples/curves.jl
+julia --startup-file=no --project=. examples/surfaces.jl
 julia --startup-file=no --project=. test/runtests.jl
 ```
 
-The first example follows a circle through a nonlinear change of parameter. The arc coordinate from one parameter value to an earlier one is negative. The distance travelled is positive in either direction. The next two examples show why reversing the traversal of a helix preserves torsion while reflecting the helix reverses its sign.
+The first curve example follows a circle through a nonlinear change of parameter. The arc coordinate from one parameter value to an earlier one is negative. The distance travelled is positive in either direction. The next two examples show why reversing the traversal of a helix preserves torsion while reflecting the helix reverses its sign.
+
+The surface examples begin with a sphere of radius $R$. Reversing the unit normal changes the sign of the mean curvature $-1/R$ but not the Gaussian curvature $1/R^2$. At a pole the polar coordinates lose rank, so the formula does not admit that point. A second chart covers it.
 
 ## Explore the geometry
 
 [Move a point to a pole](https://emrekisi.github.io/DiffGeoJl/) of the sphere of radius two. The polar parametrization loses rank. In a graph chart at the same pole the Gaussian curvature is $1/4$. Try the helix under two torsion signs, change the speed along a circle or examine the gap in a punctured line.
 
-The site displays saved samples from the [M0 prototype](m0/README.md). M0 has its own environment and includes preliminary surface calculations for the metric, area density, Gaussian curvature and Christoffel symbols. Keep the `m0` directory alongside the root project, which uses it as a local dependency.
+The site displays saved samples from the [M0 prototype](m0/README.md), which has its own environment. Keep the `m0` directory alongside the root project, which uses it as a local dependency.
 
 To reproduce the site samples, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
 
@@ -80,11 +83,11 @@ Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the
 | Area | First calculations | Reference cases |
 | --- | --- | --- |
 | Curves (M1) | Arc length, curvature, torsion and Frenet frames | Line, reparametrized circle and helix |
-| Surfaces | Fundamental forms, shape operator, principal, Gaussian and mean curvatures | Plane, sphere and cylinder with specified normals |
+| Surfaces (M2) | Fundamental forms, shape operator, principal, Gaussian and mean curvatures, Christoffel symbols | Plane, sphere, cylinder, saddle and torus with specified normals |
 | Differential equations | Geodesics, parallel transport and Jacobi fields | Unrolled cylinder and great circles on a sphere |
 | 3D visualization | Curves, moving frames, surface patches and geodesics | Compare a computed trajectory with an analytical path |
 
-The next milestone focuses on regular surface patches and the effect of normal orientation on curvature. Differential equation solvers, general 3D plotting and a web interface for user-defined symbolic input are planned.
+The next milestone focuses on differential equations, among them the geodesic equations of a surface patch. General 3D plotting and a web interface for user-defined symbolic input are planned.
 
 ## Contributing a mathematical example
 
@@ -95,4 +98,6 @@ The next milestone focuses on regular surface patches and the effect of normal o
 Manfredo P. do Carmo. *Differential Geometry of Curves and Surfaces*. Revised and updated second edition. Mineola, NY, Dover Publications, 2016. ISBN 978-0-486-80699-0.
 
 - §1-5, pp. 17–19 and Exercise 12, pp. 26–27, for the Frenet frame, torsion sign and arbitrary parameters.
+- §§3-2 and 3-3, pp. 138–158, for the shape operator and the curvatures of a surface.
+- §4-3, pp. 235–238, for the Christoffel symbols and the Gauss formula.
 - §4-4, Example 4, pp. 249–250, for geodesics on a circular cylinder. The illustration and calculation above use a cylinder of radius two.

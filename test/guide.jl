@@ -1,8 +1,10 @@
 include("setup.jl")
 
-# The guide is checked against the package: each REPL session is typed in again,
-# links must lead somewhere, and every public name needs a help text.
-const GUIDE = replace(read(joinpath(@__DIR__, "..", "M1.md"), String), "\r\n" => "\n")
+# The guides are checked against the package: each REPL session is typed in again, links must
+# lead somewhere, and every public name needs a help text and a place in one of the guides.
+const ROOT = joinpath(@__DIR__, "..")
+page(name) = replace(read(joinpath(ROOT, name), String), "\r\n" => "\n")
+const GUIDES = ["M1.md" => page("M1.md"), "M2.md" => page("M2.md")]
 
 "Pairs of input and printed result. Lines indented by seven spaces continue an input."
 function sessions(text)
@@ -15,19 +17,30 @@ function sessions(text)
     out
 end
 
-@testset "sessions" begin
+@testset "sessions of $name" for (name, text) in GUIDES
     m = Module(:Guide)
-    for (input, printed) in sessions(GUIDE)
+    @test length(sessions(text)) > 15
+    for (input, printed) in sessions(text)
         x = include_string(m, input)
         shown = x === nothing || endswith(input, ";") ? "" : repr(MIME"text/plain"(), x)
         @test shown == printed
     end
 end
 
-@testset "links and names" begin
-    links = [l[1] for l in eachmatch(r"\]\(([^)#:]+)\)", GUIDE)]
-    @test !isempty(links) && all(l -> ispath(joinpath(@__DIR__, "..", l)), links)
+"The anchor that a heading gets on GitHub."
+anchor(h) = replace(filter(c -> isletter(c) || isdigit(c) || c in " -_", lowercase(h)), ' ' => '-')
+@testset "links of $name" for (name, text) in [GUIDES; "README.md" => page("README.md")]
+    links = [(l[1], l[2]) for l in eachmatch(r"\]\(([^)#:]*)(?:#([^)]+))?\)", text)]
+    @test !isempty(links)
+    for (file, place) in links
+        @test ispath(joinpath(ROOT, file))
+        place === nothing && continue
+        headings = [anchor(h[1]) for h in eachmatch(r"^#+ (.+)$"m, isempty(file) ? text : page(file))]
+        @test place in headings
+    end
+end
+@testset "names" begin
     public = setdiff(names(DiffGeoJl), (:DiffGeoJl,))
-    @test all(n -> occursin("`$n", GUIDE), public)
+    @test all(n -> any(occursin("`$n", text) for (_, text) in GUIDES), public)
     @test isempty(Base.Docs.undocumented_names(DiffGeoJl))
 end

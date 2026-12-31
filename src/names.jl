@@ -26,6 +26,13 @@ fails somewhere on the domain, at `witness` if a point is known) or `:unresolved
 Exact value at a point, or the reason there is none. `status` is `:valid`,
 `:outside_domain`, `:undefined`, `:not_established`, `:undecided` or `:invalid_point`.
 """ PointResult
+@doc """
+Rank of a patch at a point. `membership` is `:inside`, `:outside`, `:undecided` or
+`:invalid_point`. `exact` is `:rank_two`, `:rank_deficient`, `:undefined`,
+`:not_established` or `:undecided`, and `exact_determinant` is EG - F^2. If a
+floating-point type was given, `numeric` is `:resolved_rank_two` or `:unresolved`. It
+compares `sine`, the sine of the angle between X_u and X_v, with `tolerance`.
+""" RankReport
 @doc "Error for a statement that is not admissible, for example with an undeclared name or a floating-point number." ProblemError
 @doc "Error for a calculation that exceeds a size limit or that the polynomial library cannot finish." LimitError
 @doc "Error for text that [`parse_expression`](@ref) or [`parse_relation`](@ref) cannot read." ParseError

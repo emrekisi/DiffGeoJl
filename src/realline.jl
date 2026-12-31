@@ -11,6 +11,8 @@
 #       a^2 > b^2 q.
 #   R4  The zeros next to an interior point are known exactly on both sides and
 #       lie outside the interval, so there is no zero in it.
+#
+# The rules for a condition on a surface patch are in `patchsigns.jl`.
 
 # ---- polynomials in one variable over the rationals ----
 const UPoly = Vector{Q}                     # constant term first, no trailing zero
@@ -307,6 +309,7 @@ function strong_sign(p::Problem, e::Ex; want::UInt8=0x00)::M0.Signs
     f.set & s[1] == s[1] ? s : (f.set & s[1], isempty(f.why) ? s[2] : [f.why])
 end
 function finding(p::Problem, e::Ex, want::UInt8)
+    length(p.parameters) == 2 && return patch_finding(p, e, want)
     c = p.ctx; t = only(p.parameters); i = only(p.domain)
     r = normal(c, e)
     u = rational_polynomial(c, r.num, t)
@@ -347,17 +350,19 @@ declared domain, joint inequalities included.
 """
 function improve(p::Problem, k::Condition)
     k.status === :unresolved || return k
-    r = k.requirement; t = only(p.parameters)
-    want = M0.REQUIRED[r.relation]
+    r = k.requirement; want = M0.REQUIRED[r.relation]
+    q = length(p.parameters) == 1 ? p : one_parameter(p, k.reduced)
     f = try finding(p, k.reduced, want) catch e
         e isa Union{LimitError,UndefinedExpression} || rethrow()
         return k
     end
     f.set & ~want == 0x00 && return Condition(r, k.reduced, :proved, false, (), (f.why,))
+    (q === nothing || f.at === nothing && f.between === nothing) && return k
+    t = only(q.parameters)
     if f.at !== nothing
-        isempty(p.joint) || membership(p, Dict(t => f.at)) === :inside || return k
+        occurs(p, t, f.at) || return k
         return Condition(r, k.reduced, :contradicted, false, (t => f.at,), (f.why,))
-    elseif f.between !== nothing
+    elseif length(q.joint) == length(p.joint)
         return Condition(r, k.reduced, :contradicted, false, (),
             (f.why, "changes sign near $t = $(decimal(f.between[1])), so it vanishes or is undefined there"))
     end

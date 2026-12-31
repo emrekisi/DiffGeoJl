@@ -180,8 +180,17 @@ readable(e::Ex) = (c = Ctx(); readable(c, simplify_ex(c, e)))
 "A scalar result with its open conditions examined again and its formula tidied."
 function presented(q::Quantity)
     q = settle(q)
-    q.value === nothing ? q : Quantity(q.name, q.problem, q.status, readable(q.problem.ctx, q.value), q.conditions,
+    q.value === nothing ? q : Quantity(q.name, q.problem, q.status, tidy(q), q.conditions,
         q.convention, q.rules, q.reason)
+end
+"""
+The readable form of a result. On a patch, `cancel_waves` looks for one more kind of common
+factor. A formula that `finish` left unsimplified is long, so nothing more is tried.
+"""
+function tidy(q::Quantity)
+    startswith(q.reason, UNSIMPLIFIED) && return q.value
+    c = q.problem.ctx
+    readable(c, q.problem.kind === :surface ? cancel_waves(c, q.value) : q.value)
 end
 
 "Build a vector from `f(p) = (requirements, () -> coordinates)`, in the way `M0.finish` builds a scalar."
@@ -200,7 +209,7 @@ function vector_quantity(f, p::Problem, name, n::Int; convention="")
     end
     i = findfirst(q -> q.value === nothing, parts)
     i === nothing || return result(:undefined, nothing, (), parts[i].reason)
-    result(whole.status, Tuple(readable(p.ctx, q.value) for q in parts), Tuple(unique(r for q in parts for r in q.rules)),
+    result(whole.status, Tuple(tidy.(parts)), Tuple(unique(r for q in parts for r in q.rules)),
         join(unique(q.reason for q in parts if !isempty(q.reason)), "; "))
 end
 
