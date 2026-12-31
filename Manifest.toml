@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "47d0cdb7f78b3258fb29f250cd3b7a9ddaa51301"
+project_hash = "8ff5e05a953644bc800bc376b7288ad9b1c1690f"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "8be2ae325471fc20b11c27bb34b518541d07dd3a"
@@ -174,9 +174,15 @@ uuid = "4726a1e7-2312-4db4-a76d-c5aa2eefb409"
 version = "0.1.0-DEV"
 
     [deps.DiffGeoJl.extensions]
+    DiffGeoJlCairoMakieExt = "CairoMakie"
+    DiffGeoJlGLMakieExt = "GLMakie"
+    DiffGeoJlMakieExt = "Makie"
     DiffGeoJlOrdinaryDiffEqCoreExt = ["OrdinaryDiffEqCore", "SciMLBase"]
 
     [deps.DiffGeoJl.weakdeps]
+    CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+    GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+    Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
     OrdinaryDiffEqCore = "bbf590c4-e513-4bbe-9b18-05decba2e5d8"
     SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 

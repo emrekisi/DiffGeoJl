@@ -1,4 +1,4 @@
-# Shared by the tests of the guides, with and without a solver.
+# Shared by the tests of the guides, with and without a solver or a graphics package.
 const ROOT = joinpath(@__DIR__, "..")
 page(name) = replace(read(joinpath(ROOT, name), String), "\r\n" => "\n")
 "Pairs of input and printed result. Lines indented by seven spaces continue an input."
@@ -11,8 +11,8 @@ function sessions(text)
     end
     out
 end
-"The first session of `M3.md` that needs the environment in `solver/`. All later ones do, too."
-const NEEDS_SOLVER = "using OrdinaryDiffEqTsit5"
+"The first session of `M3.md` that needs the environment in `solver/`, and of `M4.md` that needs `graphics/`. All later ones do, too."
+const NEEDS_SOLVER, NEEDS_GRAPHICS = "using OrdinaryDiffEqTsit5", "import GLMakie, CairoMakie"
 
 """
 Type in the sessions and compare what they print. All of them run in one module. Only those
@@ -26,3 +26,8 @@ function check_sessions(typed; equal=(==), checked=_ -> true)
         checked(input) && @test equal(shown, printed)
     end
 end
+# The last digits of a numerical result can depend on the computer, so numbers with a decimal
+# point are compared with a tolerance and everything else exactly.
+const DECIMAL = r"\d+\.\d+(?:e-?\d+)?"
+values_(s) = [parse(Float64, m.match) for m in eachmatch(DECIMAL, s)]
+nearly(x, y) = split(x, DECIMAL) == split(y, DECIMAL) && all(isapprox(a, b; rtol=1e-6, atol=1e-5) for (a, b) in zip(values_(x), values_(y)))

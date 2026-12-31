@@ -4,7 +4,7 @@
 #
 # Names select files, for example `... runtests.jl accuracy`. Each file also runs alone.
 using Test
-const FILES = ["accuracy", "geometry", "boundaries", "requests", "example", "guide"]
+const FILES = ["accuracy", "geometry", "boundaries", "requests", "samples", "example", "guide"]
 chosen = isempty(ARGS) ? FILES : ARGS
 issubset(chosen, FILES) || error("unknown test file. Choose from: $(join(FILES, ", "))")
 @testset "DiffGeoJl with a solver" begin

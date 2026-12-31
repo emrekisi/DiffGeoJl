@@ -3,9 +3,10 @@
 
 Exact differential geometry of parametrized curves in the Euclidean plane and in
 Euclidean three-space (milestone M1), of parametrized surface patches in
-Euclidean three-space (milestone M2), and explicit first-order systems with the
-geodesic equations of a patch (milestone M3). Every result keeps the domain and
-the hypotheses it needs. The module name and the API are provisional.
+Euclidean three-space (milestone M2), explicit first-order systems with the
+geodesic equations of a patch (milestone M3), and figures from checked samples
+(milestone M4). Every result keeps the domain and the hypotheses it needs. The
+module name and the API are provisional.
 
 The expression trees, conditions and sign rules come from the M0 prototype in
 `m0/`, loaded as the package `M0Trial`. This module adds moving frames, arc
@@ -17,10 +18,13 @@ Everything above is exact and needs no numerical solver. `numerical_solution`
 integrates a system on request. It works after a package such as
 OrdinaryDiffEqTsit5 has been loaded, through an extension of this package.
 
+Samples for figures, with their validity, need no graphics package either.
+`save_figure` and `show_figure` work after GLMakie or CairoMakie has been loaded.
+
 Formulas follow M. P. do Carmo, Differential Geometry of Curves and Surfaces,
 revised and updated 2nd ed., Dover, 2016, ISBN 978-0-486-80699-0. Each operation
-gives its location. The guides are `M1.md` for curves, `M2.md` for surfaces and
-`M3.md` for differential equations.
+gives its location. The guides are `M1.md` for curves, `M2.md` for surfaces,
+`M3.md` for differential equations and `M4.md` for figures.
 """
 module DiffGeoJl
 
@@ -57,6 +61,8 @@ include("systems.jl")
 include("scalar.jl")
 include("geodesics.jl")
 include("trajectories.jl")
+include("samples.jl")
+include("figures.jl")
 
 export Ex, var, num, PI, text, parse_expression, parse_relation, Relation, Interval,
     open_interval, closed_interval, real_line, Quantity, Condition, PointResult,
@@ -78,7 +84,10 @@ export Ex, var, num, PI, text, parse_expression, parse_relation, Relation, Inter
     SolutionCheck, Residual, check_solution, ExactSolution, SolutionBranch, exact_solution,
     GeodesicEquations, geodesic_equations, geodesic_problem, squared_speed,
     numerical_solution, NumericalSolution, TrajectoryPoint, TrajectorySample, DomainExit, DomainBoundary, SolverReport,
-    evaluate_along, compare_along, TrajectoryComparison
+    evaluate_along, compare_along, TrajectoryComparison,
+    SampledQuantity, SampleGrid, sample_grid, bounds, isometric, ColorScale, color_at,
+    patch_layer, path_layer, arrow_layer, frame_layers, point_layer, FigureDescription, space_figure, plane_figure, side_by_side,
+    figure_record, draw_figure, save_figure, show_figure
 
 # Compile the common paths once at installation, which shortens the first call.
 @compile_workload begin
@@ -113,6 +122,12 @@ export Ex, var, num, PI, text, parse_expression, parse_relation, Relation, Inter
         e = geodesic_equations(s); z = geodesic_problem(e, (0, 1), :u => PI / 2, :v => PI)
         print(io, e, z, derivative_along(e.system, squared_speed(e)), check_solution(z, :u => PI / 2, :v => PI + t))
         integration_plan(z, 1, (1,), Float64)
+    end
+    let u = var(:u), v = var(:v), t = var(:t), i = closed_interval(-1, 1)
+        s = surface([u, v, v^2 - u^2], :u => real_line(), :v => real_line()); c = curve([t, t^3], :t => i)
+        g = sample_grid(s, :u => i, :v => i, :K => gaussian_curvature(s), :N => unit_normal(s); nodes=(5, 5)); h = sample_grid(c, frenet_frame(c); nodes=8)
+        f = side_by_side(space_figure(patch_layer(g; color=:K), arrow_layer(g, :N)), plane_figure(path_layer(h), frame_layers(h, (:T, :N))))
+        io = IOBuffer(); print(io, g, h, f); figure_record(f)
     end
 end
 

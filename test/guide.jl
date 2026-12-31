@@ -3,10 +3,10 @@ include("setup.jl")
 # The guides are checked against the package: each REPL session is typed in again, links must
 # lead somewhere, and every public name needs a help text and a place in one of the guides.
 include("guide_setup.jl")
-const GUIDES = [name => page(name) for name in ("M1.md", "M2.md", "M3.md")]
+const GUIDES = [name => page(name) for name in ("M1.md", "M2.md", "M3.md", "M4.md")]
 
 @testset "sessions of $name" for (name, text) in GUIDES
-    typed = collect(Iterators.takewhile(p -> p.first != NEEDS_SOLVER, sessions(text)))
+    typed = collect(Iterators.takewhile(p -> !(p.first in (NEEDS_SOLVER, NEEDS_GRAPHICS)), sessions(text)))
     @test length(typed) > 15
     check_sessions(typed)
 end

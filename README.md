@@ -2,13 +2,15 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-[Guide to curves](M1.md) · [Guide to surfaces](M2.md) · [Guide to differential equations](M3.md) · [Examples](examples) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
+[Guide to curves](M1.md) · [Guide to surfaces](M2.md) · [Guide to differential equations](M3.md) · [Guide to figures](M4.md) · [Examples](examples) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
 
 DiffGeoJl studies parametrized curves and surfaces in Euclidean three-space. Each symbolic calculation keeps its domain restrictions alongside the formula. For example, cancelling $t/t$ in a curve must preserve the exclusion at $t = 0$.
 
-**Current milestone — M3.** The Julia project at the repository root covers curves, surface patches and differential equations. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
+**Current milestone — M4.** The Julia project at the repository root covers curves, surface patches, differential equations and figures. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
 
 For explicit first-order systems it checks proposed solutions exactly, solves $y' = ay + b$ in both cases $a \ne 0$ and $a = 0$, and derives the geodesic equations of a patch from its Christoffel symbols. On request it integrates them numerically with OrdinaryDiffEq.jl and reports detected chart exits and uncertain states. The core package works without a numerical solver. A solver can reach the requested time even when the exact solution blows up there. See [how to interpret a result](M3.md#how-a-run-ends) and the [limits near singularities](M3.md#limitations).
+
+A figure starts from samples at exact parameter values. For each quantity the package decides at which nodes it exists and between which neighbouring nodes it is proved to exist. Lines and surfaces break where that proof is missing, even if the hole lies between two good samples. The samples, colours, camera, legend and caption are data that can be checked without a display. GLMakie draws them in space with a depth test, and CairoMakie writes plane figures as SVG or PDF ([scope and limitations](M4.md#limitations)). A record of the settings is written beside every image unless you decline it.
 
 DiffGeoJl 0.1.0-DEV is unregistered. The package name, API and licence are provisional. Use trusted local inputs only.
 
@@ -21,6 +23,7 @@ julia --startup-file=no --project=. -e "using Pkg; Pkg.instantiate()"
 julia --startup-file=no --project=. examples/curves.jl
 julia --startup-file=no --project=. examples/surfaces.jl
 julia --startup-file=no --project=. examples/equations.jl
+julia --startup-file=no --project=. examples/samples.jl
 julia --startup-file=no --project=. test/runtests.jl
 ```
 
@@ -32,11 +35,21 @@ julia --startup-file=no --project=solver examples/trajectories.jl
 julia --startup-file=no --project=solver test/solver/runtests.jl
 ```
 
+The figures have a third one with the graphics packages. It needs a graphics driver with OpenGL 3.3 or later, and its first installation takes several minutes.
+
+```sh
+julia --startup-file=no --project=graphics -e "using Pkg; Pkg.instantiate()"
+julia --startup-file=no --project=graphics examples/figures.jl my_folder
+julia --startup-file=no --project=graphics test/graphics/runtests.jl
+```
+
 The first curve example follows a circle through a nonlinear change of parameter. The arc coordinate from one parameter value to an earlier one is negative. The distance travelled is positive in either direction. The next two examples show why reversing the traversal of a helix preserves torsion while reflecting the helix reverses its sign.
 
 The surface examples begin with a sphere of radius $R$. Reversing the unit normal changes the sign of the mean curvature $-1/R$ but not the Gaussian curvature $1/R^2$. At a pole the polar coordinates lose rank, so the formula does not admit that point. A second chart covers it.
 
 The examples with differential equations compare great circles, lines on a cylinder and an oscillator with their exact solutions. A circle of latitude has constant speed but fails the geodesic equations. A trajectory that reaches the end of a chart is cut there, and one that runs into a pole stops before it without a claim about a crossing.
+
+The figures show both unit normals of a sphere of radius 2, whose legend gives the exact value $K = 1/4$, and the curvatures of a saddle. A computed geodesic of the cylinder appears beside the straight line on the developed strip. At the inflection of a cubic the normal is missing while the tangent stays.
 
 ## Explore the geometry
 
@@ -121,10 +134,10 @@ Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the
 | Curves (M1) | Arc length, curvature, torsion and Frenet frames | Line, reparametrized circle and helix |
 | Surfaces (M2) | Fundamental forms, shape operator, principal, Gaussian and mean curvatures, Christoffel symbols | Plane, sphere, cylinder, saddle and torus with specified normals |
 | Differential equations (M3) | First-order systems, $y' = ay + b$, geodesic equations, numerical trajectories on request | Unrolled cylinder, great circles, a chart that ends and a singular boundary |
-| 3D visualization | Curves, moving frames, surface patches and geodesics | Compare a computed trajectory with an analytical path |
+| Figures (M4) | Checked samples of curves, moving frames, surface patches and geodesics, drawn on request | Sphere with both normals, saddle, a computed geodesic beside the developed line |
 | Later | Parallel transport, Jacobi fields and curves with given curvature and torsion | Transport around a circle of latitude |
 
-The next milestone focuses on 3D visualization. A web interface for user-defined symbolic input is planned after it.
+The next milestone is a web interface for user-defined symbolic input.
 
 ## Contributing a mathematical example
 
@@ -136,8 +149,9 @@ Manfredo P. do Carmo. *Differential Geometry of Curves and Surfaces*. Revised an
 
 - §1-5, pp. 17–19 and Exercise 12, pp. 26–27, for the Frenet frame, torsion sign and arbitrary parameters.
 - §§3-2 and 3-3, pp. 138–158, for the shape operator and the curvatures of a surface.
+- §4-2, Example 1 and Proposition 1, pp. 222–223, for the local isometry between a cylinder and a plane strip.
 - §4-3, pp. 235–238, for the Christoffel symbols and the Gauss formula.
 - §4-4, Example 4, pp. 249–250, for geodesics on a circular cylinder. The illustration and calculation above use a cylinder of radius two.
 - §4-4, Equation (4), p. 257, and §4-7, pp. 302–303, for the geodesic equations and their reduction to first order.
 
-The numerical methods and the packages behind them have their references in the [guide to differential equations](M3.md#sources).
+The numerical methods and the packages behind them have their references in the [guide to differential equations](M3.md#sources), and the graphics package Makie has its own in the [guide to figures](M4.md#sources).

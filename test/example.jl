@@ -59,7 +59,18 @@ const PRINTED = (
     "note: the initial velocity is zero. The solution is a constant point",
     "v(t) = d*t - a*b^2*t^2", "residual zero for 4 of 4 initial values", "dv' = -2*a*du^2: residual 2*a*b^2   [nonzero]",
     "Solution check for t in [0, pi]   [verified]", "Solution check for t in [0, 2*pi]   [conditional]", "[contradicted, domain] fails at t = 2*pi",
-    "(u = 0 must lie in (0, pi))", "(v = 2*pi must lie in (0, 2*pi))"))
+    "(u = 0 must lie in (0, pi))", "(v = 2*pi must lie in (0, 2*pi))"),
+"samples.jl" => (
+    "8 of 8 nodes valid, 6 of 7 edges connected", "excluded between t = -99/700 and 99/700, requires t != 0", "8 of 9 nodes valid, 6 of 8 edges connected",
+    "N: 80 of 81 nodes valid, 78 of 80 edges connected", "excluded between t = -1/40 and 1/40, requires t != 0", "torsion: 80 of 81 nodes valid, 78 of 80 edges connected, constant 0",
+    "t = 0:  curvature 0.0 [valid],  normal missing [undefined, requires t != 0]",
+    "K = 1/4,  H = -1/2   N along X_u x X_v", "colours: Gaussian curvature K = 1/4 (constant)", "at 1681 nodes below 1e-14: true", "K = 1/4,  H = 1/2    N along X_v x X_u (reversed)",
+    "1600 of 1600 cells connected, from -4 to -0.0493827", "K: Gaussian curvature K, sequential scale on [-4, -0.0493827]", "H: mean curvature H, N along X_u x X_v, diverging scale on [-0.384874, 0.384874]",
+    "45 of 81 nodes valid, 32 of 64 cells connected", "32 cells excluded, requires x^2 + y^2 < 4", "  xxxxxxxx\n  xx++++xx\n  x++++++x",
+    "same first fundamental form as Surface patch (2*u, v, 0), u in (-pi/4, 7*pi/4), v in (-inf, inf), N along X_u x X_v: true",
+    "same first fundamental form as Surface patch (u, v, 0), u in (-pi/4, 7*pi/4), v in (-inf, inf), N along X_u x X_v: false",
+    "400 of 400 cells drawn", "16 arrows: unit normal N along X_u x X_v, drawn at 1/5 of the true length", "statuses of the first line of nodes:  vvvvvvvvvvvvvvvvvvvvv",
+    "ProblemError: an image of a figure in space needs GLMakie. Load it first with `import GLMakie`"))
 
 @testset "$name" for (name, lines) in PRINTED
     check_script(name, lines)
