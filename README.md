@@ -2,31 +2,36 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-[Interactive explorer](https://emrekisi.github.io/DiffGeoJl/) · [Julia guide](m0/README.md) · [Mathematical examples](docs/requests) · [Tests](m0/test)
+[Julia guide](M1.md) · [Curve examples](examples/curves.jl) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
 
 DiffGeoJl studies parametrized curves and surfaces in Euclidean three-space. Each symbolic calculation keeps its domain restrictions alongside the formula. For example, cancelling $t/t$ in a curve must preserve the exclusion at $t = 0$.
 
-**Status** — M0Trial 0.0.2 is an experimental Julia project. It implements speed, curvature, torsion, the metric, area density, Gaussian curvature and Christoffel symbols. The API, package name and licensing arrangements are provisional. This prototype is unregistered. Use trusted local inputs only.
+**Current milestone — M1.** The Julia project at the repository root computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length for plane and space curves. You can change the parameter, compare torsion conventions and request bounds when a length remains a formal integral. See the [scope and limitations](M1.md#limitations).
 
-## Run the prototype
+DiffGeoJl 0.1.0-DEV is unregistered. The package name, API and licence are provisional. Use trusted local inputs only.
+
+## Run the curve examples
 
 Use Julia 1.12 (tested with 1.12.1). From the repository root, run
 
 ```sh
-julia --startup-file=no --project=m0 -e "using Pkg; Pkg.instantiate()"
-julia --startup-file=no --project=m0 m0/examples/tour.jl
-julia --startup-file=no --project=m0 m0/test/runtests.jl
+julia --startup-file=no --project=. -e "using Pkg; Pkg.instantiate()"
+julia --startup-file=no --project=. examples/curves.jl
+julia --startup-file=no --project=. test/runtests.jl
 ```
 
-The [limitations](m0/README.md#limitations) include three identities that the algebra cannot yet prove. The test suite records them as known failures.
+The first example follows a circle through a nonlinear change of parameter. The arc coordinate from one parameter value to an earlier one is negative. The distance travelled is positive in either direction. The next two examples show why reversing the traversal of a helix preserves torsion while reflecting the helix reverses its sign.
 
 ## Explore the geometry
 
 [Move a point to a pole](https://emrekisi.github.io/DiffGeoJl/) of the sphere of radius two. The polar parametrization loses rank. In a graph chart at the same pole the Gaussian curvature is $1/4$. Try the helix under two torsion signs, change the speed along a circle or examine the gap in a punctured line.
 
-The site displays saved Julia samples. To reproduce them, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
+The site displays saved samples from the [M0 prototype](m0/README.md). M0 has its own environment and includes preliminary surface calculations for the metric, area density, Gaussian curvature and Christoffel symbols. Keep the `m0` directory alongside the root project, which uses it as a local dependency.
+
+To reproduce the site samples, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
 
 ```sh
+julia --startup-file=no --project=m0 -e "using Pkg; Pkg.instantiate()"
 julia --startup-file=no --project=m0 m0/scripts/archive.jl run docs/requests/sphere.toml sphere.archive.toml
 julia --startup-file=no --project=m0 m0/scripts/archive.jl replay sphere.archive.toml
 ```
@@ -35,7 +40,7 @@ To check all seven requests against the published data and analytical controls, 
 
 ## A helix can be a geodesic
 
-This analytical example illustrates a future geodesic calculation. M0 computes the space curvature and torsion.
+This analytical example illustrates a future geodesic calculation. The curve interface already computes the space curvature and torsion.
 
 Consider one turn of the helix $\gamma(t) = (2\cos t, 2\sin t, t)$ for $0 \le t \le 2\pi$. It bends in space, yet its geodesic curvature on the cylinder is zero. Unrolling the cylinder sends the helix to the straight line $(2t,t)$.
 
@@ -68,18 +73,18 @@ println("Helix checks passed at all 17 points.")
 
 Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the curvature is zero, but the Frenet frame and the torsion formula above are undefined.
 
-**Why the sign matters.** With $B = T \times N$ and arc length $s$, this example uses $dB/ds = -\tau N$. With do Carmo’s convention, $dB/ds = \tau N$, the same helix has torsion $-1/5$. M0 uses do Carmo’s sign by default. Pass `torsion=:C3` to `curve` to reproduce the positive sign above.
+**Why the sign matters.** With $B = T \times N$ and arc length $s$, this example uses $dB/ds = -\tau N$. With do Carmo’s convention, $dB/ds = \tau N$, the same helix has torsion $-1/5$. DiffGeoJl uses do Carmo’s sign by default. Pass `torsion=:C3` to `curve` to reproduce the positive sign above.
 
-## Planned scope
+## Roadmap
 
 | Area | First calculations | Reference cases |
 | --- | --- | --- |
-| Curves | Arc length, curvature, torsion and Frenet frames | Line, reparametrized circle and helix |
+| Curves (M1) | Arc length, curvature, torsion and Frenet frames | Line, reparametrized circle and helix |
 | Surfaces | Fundamental forms, shape operator, principal, Gaussian and mean curvatures | Plane, sphere and cylinder with specified normals |
 | Differential equations | Geodesics, parallel transport and Jacobi fields | Unrolled cylinder and great circles on a sphere |
 | 3D visualization | Curves, moving frames, surface patches and geodesics | Compare a computed trajectory with an analytical path |
 
-The next milestone focuses on arc length, regular parameter changes and Frenet frames. Differential equation solvers, general 3D plotting and a web interface for user-defined symbolic input are planned.
+The next milestone focuses on regular surface patches and the effect of normal orientation on curvature. Differential equation solvers, general 3D plotting and a web interface for user-defined symbolic input are planned.
 
 ## Contributing a mathematical example
 

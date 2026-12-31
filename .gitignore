@@ -1,5 +1,6 @@
 # Local Julia environments and test output
 /Manifest*.toml
+!/Manifest.toml
 /JuliaManifest*.toml
 /docs/build/
 /coverage/
