@@ -1,0 +1,18 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Upper half of a sphere as a graph",
+  "parameters": ["x", "y"],
+  "domain": [
+    {"parameter": "x", "lower": "-R", "upper": "R", "lower_open": true, "upper_open": true},
+    {"parameter": "y", "lower": "-R", "upper": "R", "lower_open": true, "upper_open": true}
+  ],
+  "components": ["x", "y", "sqrt(R^2 - x^2 - y^2)"],
+  "constants": ["R"],
+  "values": {"R": "2"},
+  "assumptions": ["R > 0"],
+  "joint": ["x^2 + y^2 < R^2"],
+  "quantities": ["metric", "area_density", "unit_normal", "second_form", "shape_operator", "gaussian_curvature", "mean_curvature", "principal_curvatures"],
+  "points": [["0", "0"], ["R", "0"], ["3*R/4", "3*R/4"]],
+  "figure": {"nodes": [49, 49]}
+}

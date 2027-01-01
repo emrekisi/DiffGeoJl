@@ -1,0 +1,16 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Torus of revolution",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "0", "upper": "2*pi", "lower_open": false, "upper_open": false},
+    {"parameter": "v", "lower": "0", "upper": "2*pi", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["(a + b*cos(u))*cos(v)", "(a + b*cos(u))*sin(v)", "b*sin(u)"],
+  "constants": ["a", "b"],
+  "values": {"a": "2", "b": "3/4"},
+  "assumptions": ["b > 0", "a > b"],
+  "points": [["0", "0"], ["pi/2", "0"], ["pi", "0"]],
+  "figure": {"nodes": [41, 81]}
+}

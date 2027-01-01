@@ -1,0 +1,23 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Straight line in curved coordinates",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true},
+    {"parameter": "v", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true}
+  ],
+  "components": ["u", "v + a*u^2", "0"],
+  "constants": ["a", "b", "d"],
+  "values": {"a": "1", "b": "1", "d": "1/2"},
+  "quantities": ["metric", "gaussian_curvature", "christoffel"],
+  "figure": {"range": [{"lower": "-1/2", "upper": "3/2"}, {"lower": "-3/2", "upper": "3/2"}], "nodes": [41, 41]},
+  "geodesic": {
+    "parameter": "t",
+    "start": "0",
+    "at": ["0", "0"],
+    "velocity": ["b", "d"],
+    "proposed": ["b*t", "d*t - a*b^2*t^2"],
+    "run": {"to": "1", "steps": 16, "method": "Tsit5", "abstol": "1e-10", "reltol": "1e-10"}
+  }
+}

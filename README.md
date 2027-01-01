@@ -2,17 +2,30 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-[Guide to curves](M1.md) · [Guide to surfaces](M2.md) · [Guide to differential equations](M3.md) · [Guide to figures](M4.md) · [Examples](examples) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
+[Guide to curves](M1.md) · [Guide to surfaces](M2.md) · [Guide to differential equations](M3.md) · [Guide to figures](M4.md) · [Guide to the calculator](M5.md) · [Examples](examples) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
 
 DiffGeoJl studies parametrized curves and surfaces in Euclidean three-space. Each symbolic calculation keeps its domain restrictions alongside the formula. For example, cancelling $t/t$ in a curve must preserve the exclusion at $t = 0$.
 
-**Current milestone — M4.** The Julia project at the repository root covers curves, surface patches, differential equations and figures. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
+**Current milestone — M5.** The Julia project at the repository root covers curves, surface patches, differential equations and figures. A [calculator in your browser](#use-the-calculator) makes them available without writing Julia code. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
 
 For explicit first-order systems it checks proposed solutions exactly, solves $y' = ay + b$ in both cases $a \ne 0$ and $a = 0$, and derives the geodesic equations of a patch from its Christoffel symbols. On request it integrates them numerically with OrdinaryDiffEq.jl and reports detected chart exits and uncertain states. The core package works without a numerical solver. A solver can reach the requested time even when the exact solution blows up there. See [how to interpret a result](M3.md#how-a-run-ends) and the [limits near singularities](M3.md#limitations).
 
 A figure starts from samples at exact parameter values. For each quantity the package decides at which nodes it exists and between which neighbouring nodes it is proved to exist. Lines and surfaces break where that proof is missing, even if the hole lies between two good samples. The samples, colours, camera, legend and caption are data that can be checked without a display. GLMakie draws them in space with a depth test, and CairoMakie writes plane figures as SVG or PDF ([scope and limitations](M4.md#limitations)). A record of the settings is written beside every image unless you decline it.
 
 DiffGeoJl 0.1.0-DEV is unregistered. The package name, API and licence are provisional. Use trusted local inputs only.
+
+## Use the calculator
+
+The calculator is a page that works with the package on your own computer. Enter a curve, a surface patch or a system of equations, or change one of 17 examples. It shows how your input was understood, gives the exact results with their conditions, draws figures that you can turn, and tabulates samples with a status beside every value. From the repository root, run
+
+```sh
+julia --startup-file=no --project=web -e "using Pkg; Pkg.instantiate()"
+julia --startup-file=no --project=web web/serve.jl --open
+```
+
+![The calculator with a geodesic on a cylinder. The form on the left holds the chart and its formulas. The figure on the right shows the surface with its normals, the start of the path and the place where it leaves the chart.](web/page.png)
+
+The first installation downloads and compiles the packages that `web/Manifest.toml` fixes, which takes several minutes. The page opens at <http://127.0.0.1:8722/> and can be reached from your own computer only. An archive holds a calculation with its formulas, conditions, tables, figures and program versions. The command `web/replay.jl` calculates it again and reports every difference. See [how to begin](M5.md#first-steps), the [three worked examples](M5.md#three-worked-examples) and the [scope and limitations](M5.md#limitations).
 
 ## Run the examples
 
@@ -135,9 +148,10 @@ Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the
 | Surfaces (M2) | Fundamental forms, shape operator, principal, Gaussian and mean curvatures, Christoffel symbols | Plane, sphere, cylinder, saddle and torus with specified normals |
 | Differential equations (M3) | First-order systems, $y' = ay + b$, geodesic equations, numerical trajectories on request | Unrolled cylinder, great circles, a chart that ends and a singular boundary |
 | Figures (M4) | Checked samples of curves, moving frames, surface patches and geodesics, drawn on request | Sphere with both normals, saddle, a computed geodesic beside the developed line |
+| Web calculator (M5) | Forms for curves, patches and equations, figures to turn, tables, archives and their repetition, on your own computer | The three worked examples of its guide, edits, holes and exits |
 | Later | Parallel transport, Jacobi fields and curves with given curvature and torsion | Transport around a circle of latitude |
 
-The next milestone is a web interface for user-defined symbolic input.
+The next milestone is a release candidate with an API reference and tutorials.
 
 ## Contributing a mathematical example
 

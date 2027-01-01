@@ -1,0 +1,16 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "equations",
+  "title": "Linear equation",
+  "parameters": ["t", "y"],
+  "domain": [
+    {"parameter": "t", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true},
+    {"parameter": "y", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true}
+  ],
+  "rates": ["a*y + b"],
+  "initial": ["0", "y0"],
+  "constants": ["a", "b", "y0"],
+  "values": {"a": "-2", "b": "1", "y0": "2"},
+  "quantities": ["exact_solution"],
+  "run": {"to": "3", "steps": 24, "method": "Tsit5", "abstol": "1e-10", "reltol": "1e-10"}
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Plane chart with a very small constant",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "-1", "upper": "1", "lower_open": false, "upper_open": false},
+    {"parameter": "v", "lower": "-1", "upper": "1", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["u + v", "eps*v", "0"],
+  "constants": ["eps"],
+  "values": {"eps": "1/10^18"},
+  "assumptions": ["eps > 0"],
+  "quantities": ["metric", "metric_determinant", "area_density", "unit_normal", "gaussian_curvature"],
+  "points": [["0", "0"]],
+  "figure": null
+}

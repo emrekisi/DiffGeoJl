@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculator — DiffGeoJl</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.8 6"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+      <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></symbol>
+      <symbol id="drag" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="edit-icon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#results">Skip to the results</a>
+  <header>
+    <div class="wrap top">
+      <div class="wordmark"><img alt="" src="/mark.svg" width="34" height="34">DiffGeoJl</div>
+      <h1>Calculator</h1>
+      <p id="engine" role="status" data-state="starting">Starting</p>
+      <div class="commands">
+        <button type="button" class="btn" id="notation-open">Notation</button>
+        <button type="button" class="btn" id="open"><svg class="i" aria-hidden="true"><use href="#up"/></svg>Open a file</button>
+        <input type="file" id="file" accept=".zip,.json,application/zip,application/json" aria-label="Saved archive, record or request" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="problem" aria-label="Problem" novalidate>
+      <div class="chooser">
+        <label for="example">Start from</label>
+        <select id="example"></select>
+        <p id="note"></p>
+        <button type="button" id="edit" class="btn" aria-expanded="false" aria-controls="fields"><svg class="i" aria-hidden="true"><use href="#edit-icon"/></svg>Edit the problem</button>
+      </div>
+      <div id="fields"></div>
+      <div class="action">
+        <button type="submit" id="calculate" class="btn main">Calculate</button>
+        <button type="button" id="stop" class="btn" hidden>Cancel</button>
+        <p><span id="state" role="status"></span> <span id="clock" aria-hidden="true"></span></p>
+      </div>
+    </form>
+    <div class="outcome">
+      <div id="alarm" role="alert"></div>
+      <div class="above">
+        <div id="stale" role="status"></div>
+        <label id="earlier" hidden>Calculation <select id="history"></select></label>
+      </div>
+      <div id="results" tabindex="-1"></div>
+      <noscript><p class="notice warn">The calculator needs JavaScript. A saved file can be calculated without it: julia --startup-file=no --project=web web/replay.jl FILE</p></noscript>
+      <footer><p>This page and its calculations stay on this computer. Results are kept in memory while the page is open, for an hour at most. Save an archive to keep them.</p></footer>
+    </div>
+  </main>
+  <dialog id="notation" aria-labelledby="notation-title">
+    <form method="dialog"><button class="remove" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="notation-title">Notation</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Products</th><td><code>2*cos(t)</code>, always with a star</td></tr>
+        <tr><th scope="row">Powers</th><td><code>x^2</code> and <code>x^(-1)</code>, with whole exponents from −32 to 32</td></tr>
+        <tr><th scope="row">Functions</th><td><code>sin cos tan sqrt abs exp log</code>, where <code>log</code> is the natural logarithm</td></tr>
+        <tr><th scope="row">Numbers</th><td><code>3</code>, <code>7/4</code>, <code>pi</code>. A decimal such as <code>0.1</code> is the exact fraction 1/10</td></tr>
+        <tr><th scope="row">Names</th><td>letters, digits and <code>_</code>. <code>alpha</code> is shown as α and <code>y0</code> with an index</td></tr>
+        <tr><th scope="row">Relations</th><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>!=</code>, for example <code>x^2 + y^2 &lt; R^2</code></td></tr>
+      </tbody>
+    </table>
+    <h3>What the results say</h3>
+    <dl>
+      <dt><span class="status good">holds on the whole domain</span></dt><dd>Every condition of the formula is proved or was assumed by you.</dd>
+      <dt><span class="status open">holds under open conditions</span></dt><dd>The formula is right where the listed conditions hold. At least one of them is not decided, or fails somewhere in the domain.</dd>
+      <dt><span class="status bad">not defined</span>, <span class="status bad">not established</span></dt><dd>The quantity does not exist, or the rules do not decide whether it does. The reason is given.</dd>
+      <dt><span class="status given">assumed</span></dt><dd>You stated this condition. It is used and not checked.</dd>
+    </dl>
+    <p>Formulas are exact. Samples and numerical solutions use numbers with about 16 digits.</p>
+  </dialog>
+</body>
+</html>

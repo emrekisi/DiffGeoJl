@@ -1,0 +1,19 @@
+[
+  {"name": "sphere", "group": "Surfaces", "title": "Sphere of radius R", "note": "The curvatures keep R as a symbol. The figure uses R = 2. At u = 0 the chart has rank one, and the point lies outside its domain."},
+  {"name": "sphere-graph", "group": "Surfaces", "title": "Sphere as a graph", "note": "The relation x² + y² < R² bounds the chart. Two of the points lie on or beyond its edge."},
+  {"name": "torus", "group": "Surfaces", "title": "Torus of revolution", "note": "The Gaussian curvature is positive on the outer half, negative on the inner one and zero on two circles."},
+  {"name": "saddle", "group": "Surfaces", "title": "Saddle", "note": "At the origin the principal directions are the parameter lines, and H changes its sign with the normal."},
+  {"name": "cone", "group": "Surfaces", "title": "Cone with its tip", "note": "The formulas need u² + v² ≠ 0, which the chart does not promise. The review offers this relation as an assumption."},
+  {"name": "thin-chart", "group": "Surfaces", "title": "A chart with a very small constant", "note": "The exact rank is two for every ε > 0. Rounded to Float64 the two tangent vectors cannot be told apart."},
+  {"name": "great-circle", "group": "Geodesics", "title": "Great circle on the unit sphere", "note": "The start has the coordinate velocity (1, 1). The squared speed is an exact first integral, and the table shows how far the numbers drift."},
+  {"name": "latitude", "group": "Geodesics", "title": "A circle of latitude is no geodesic", "note": "The proposed functions satisfy the second equation and not the first one. The computed geodesic leaves the circle."},
+  {"name": "cylinder", "group": "Geodesics", "title": "Helix on a cylinder that leaves its chart", "note": "The run to 2π stops at the edge of the chart, near 7π/4. The development shows the same curve as a straight line."},
+  {"name": "oblique-plane", "group": "Geodesics", "title": "Straight line in curved coordinates", "note": "The coordinates are not linear, so a Christoffel symbol remains although the patch is a plane."},
+  {"name": "helix", "group": "Curves", "title": "Helix", "note": "The sign of the torsion depends on the convention. Here dB/ds = −τN."},
+  {"name": "twisted-cubic", "group": "Curves", "title": "Twisted cubic", "note": "Curvature and torsion vary along the curve. The frame can be moved from sample to sample."},
+  {"name": "inflection", "group": "Curves", "title": "Plane curve with an inflection", "note": "The curvature vanishes at t = 0, so the principal normal has no value there and changes its side."},
+  {"name": "removed-point", "group": "Curves", "title": "Curve with a removed point", "note": "t³/t is not t², because it has no value at t = 0. No sample meets this point, and the curve is still drawn with a gap."},
+  {"name": "linear", "group": "Equations", "title": "Linear equation with constant coefficients", "note": "Without a hypothesis on a there are two cases. The figure uses a = −2, b = 1 and y0 = 2."},
+  {"name": "oscillator", "group": "Equations", "title": "Harmonic oscillator", "note": "The energy p² + q² is followed along the numerical solution. Its change measures the error of the numbers and not of the formula."},
+  {"name": "blow-up", "group": "Equations", "title": "A solution that ends at a finite time", "note": "The solution 1/(1 − t) exists for t < 1 only. The solver stops, and nothing is reported after that."}
+]

@@ -1,0 +1,21 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Great circle on the unit sphere",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "0", "upper": "pi", "lower_open": true, "upper_open": true},
+    {"parameter": "v", "lower": "0", "upper": "2*pi", "lower_open": true, "upper_open": true}
+  ],
+  "components": ["sin(u)*cos(v)", "sin(u)*sin(v)", "cos(u)"],
+  "quantities": ["metric", "gaussian_curvature", "christoffel"],
+  "figure": {"nodes": [37, 73]},
+  "geodesic": {
+    "parameter": "t",
+    "start": "0",
+    "at": ["pi/2", "pi"],
+    "velocity": ["1", "1"],
+    "follow": ["sin(u)^2*dv"],
+    "run": {"to": "2", "steps": 32, "method": "Vern9", "abstol": "1e-12", "reltol": "1e-12"}
+  }
+}

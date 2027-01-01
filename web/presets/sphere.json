@@ -1,0 +1,17 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Sphere of radius R",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "0", "upper": "pi", "lower_open": true, "upper_open": true},
+    {"parameter": "v", "lower": "0", "upper": "2*pi", "lower_open": true, "upper_open": true}
+  ],
+  "components": ["R*sin(u)*cos(v)", "R*sin(u)*sin(v)", "R*cos(u)"],
+  "constants": ["R"],
+  "values": {"R": "2"},
+  "assumptions": ["R > 0"],
+  "normal": "ordered",
+  "points": [["pi/2", "pi"], ["pi/4", "pi/3"], ["0", "pi"]],
+  "figure": {"nodes": [37, 73]}
+}

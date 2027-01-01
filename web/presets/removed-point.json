@@ -1,0 +1,15 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "curve",
+  "title": "Curve with a removed point",
+  "parameters": ["t"],
+  "domain": [
+    {"parameter": "t", "lower": "-3/4", "upper": "3/4", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["t", "t^3/t"],
+  "torsion": "DoCarmo2016",
+  "quantities": ["velocity", "speed", "curvature"],
+  "arc": {"from": "1/4", "to": "3/4"},
+  "points": [["1/2"], ["0"]],
+  "figure": {"nodes": [60]}
+}

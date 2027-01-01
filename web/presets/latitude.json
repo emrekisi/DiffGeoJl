@@ -1,0 +1,22 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Circle of latitude against a geodesic",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "0", "upper": "pi", "lower_open": true, "upper_open": true},
+    {"parameter": "v", "lower": "0", "upper": "2*pi", "lower_open": true, "upper_open": true}
+  ],
+  "components": ["sin(u)*cos(v)", "sin(u)*sin(v)", "cos(u)"],
+  "quantities": ["christoffel"],
+  "figure": {"nodes": [37, 73]},
+  "geodesic": {
+    "parameter": "t",
+    "start": "0",
+    "at": ["pi/3", "pi"],
+    "velocity": ["0", "1"],
+    "proposed": ["pi/3", "pi + t"],
+    "proposed_on": {"lower": "0", "upper": "2"},
+    "run": {"to": "2", "steps": 32, "method": "Tsit5", "abstol": "1e-10", "reltol": "1e-10"}
+  }
+}

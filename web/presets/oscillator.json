@@ -1,0 +1,17 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "equations",
+  "title": "Harmonic oscillator",
+  "parameters": ["t", "p", "q"],
+  "domain": [
+    {"parameter": "t", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true},
+    {"parameter": "p", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true},
+    {"parameter": "q", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true}
+  ],
+  "rates": ["q", "-p"],
+  "initial": ["0", "1", "0"],
+  "quantities": [],
+  "proposed": ["cos(t)", "-sin(t)"],
+  "follow": ["p^2 + q^2"],
+  "run": {"to": "2*pi", "steps": 32, "method": "Tsit5", "abstol": "1e-10", "reltol": "1e-10"}
+}

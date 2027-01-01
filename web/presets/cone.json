@@ -1,0 +1,14 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Cone with its tip",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "-1", "upper": "1", "lower_open": false, "upper_open": false},
+    {"parameter": "v", "lower": "-1", "upper": "1", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["u", "v", "sqrt(u^2 + v^2)"],
+  "quantities": ["partial_derivatives", "metric", "unit_normal", "gaussian_curvature", "mean_curvature", "principal_curvatures"],
+  "points": [["1/2", "0"], ["0", "0"]],
+  "figure": {"nodes": [41, 41]}
+}

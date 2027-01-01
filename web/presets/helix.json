@@ -1,0 +1,14 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "curve",
+  "title": "Helix",
+  "parameters": ["t"],
+  "domain": [
+    {"parameter": "t", "lower": "0", "upper": "2*pi", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["2*cos(t)", "2*sin(t)", "t"],
+  "torsion": "C3",
+  "arc": {"from": "0", "to": "2*pi"},
+  "points": [["0"], ["pi"]],
+  "figure": {"nodes": [201]}
+}

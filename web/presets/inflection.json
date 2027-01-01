@@ -1,0 +1,15 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "curve",
+  "title": "Cubic with an inflection",
+  "parameters": ["t"],
+  "domain": [
+    {"parameter": "t", "lower": "-1", "upper": "1", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["t", "t^3"],
+  "torsion": "DoCarmo2016",
+  "quantities": ["velocity", "speed", "curvature", "tangent", "principal_normal"],
+  "arc": {"from": "0"},
+  "points": [["0"], ["1/2"]],
+  "figure": {"nodes": [161]}
+}

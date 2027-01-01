@@ -1,0 +1,13 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "surface",
+  "title": "Saddle",
+  "parameters": ["u", "v"],
+  "domain": [
+    {"parameter": "u", "lower": "-3/2", "upper": "3/2", "lower_open": false, "upper_open": false},
+    {"parameter": "v", "lower": "-3/2", "upper": "3/2", "lower_open": false, "upper_open": false}
+  ],
+  "components": ["u", "v", "v^2 - u^2"],
+  "points": [["0", "0"], ["1", "0"], ["0", "1"]],
+  "figure": {"range": [{"lower": "-1", "upper": "1"}, {"lower": "-1", "upper": "1"}], "nodes": [41, 41]}
+}

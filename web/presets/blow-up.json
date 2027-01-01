@@ -1,0 +1,16 @@
+{
+  "schema": "DiffGeoJl.request.1",
+  "kind": "equations",
+  "title": "Solution with a finite life",
+  "parameters": ["t", "y"],
+  "domain": [
+    {"parameter": "t", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true},
+    {"parameter": "y", "lower": "-inf", "upper": "inf", "lower_open": true, "upper_open": true}
+  ],
+  "rates": ["y^2"],
+  "initial": ["0", "1"],
+  "quantities": ["exact_solution"],
+  "proposed": ["1/(1 - t)"],
+  "proposed_on": {"lower": "0", "upper": "1", "upper_open": true},
+  "run": {"to": "2", "steps": 32, "method": "Tsit5", "abstol": "1e-10", "reltol": "1e-10"}
+}
