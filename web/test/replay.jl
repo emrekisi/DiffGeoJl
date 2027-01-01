@@ -21,6 +21,19 @@ const sphere_, linear_ = saved(SPHERE), saved(LINEAR)
     r = replayed(changed(preset("linear"), "run.steps" => 6)); @test r.status === :recomputed && r.environment === :unknown && isempty(r.differences) && E.without_display(r.record) == E.without_display(LINEAR)
 end
 
+# Records of the accepted program of milestone M5, revision 64bab84, in which the prototype was a package of its own.
+# They have to stay readable, and the report has to name what has changed in the program since then.
+@testset "the record $name of M5" for name in ("sphere", "linear")
+    bytes = read(joinpath(@__DIR__, "m5", "$name.json")); old = E.read_json(bytes; most=E.LIMITS.record_bytes, depth=64)["environment"]; new = E.environment(); r = E.replay(bytes)
+    @test r.status === :reproduced && isempty(r.differences) && r.numbers > 100
+    @test old["versions"]["M0Trial"] == "0.0.2" && startswith(old["revision"], "64bab84") && startswith(old["source"], "sha256:70cd48587829")
+    # Both programs name the same things, so that every version and digest can be compared.
+    @test keys(old) == keys(new) && keys(old["versions"]) == keys(new["versions"]) && r.environment === :different
+    source = only(d for d in r.environment_changes if d.place == "source"); @test source.saved == old["source"] && source.recomputed == new["source"] != old["source"]
+    # A change of the old results is found as well.
+    x = E.read_json(bytes; most=E.LIMITS.record_bytes, depth=64); x["outcome"]["status"] = "stopped"; @test places(replayed(x)) == ["outcome.status"]
+end
+
 "The place of a quantity and the number of its entry."
 at_quantity(x, id) = "results.quantities.$(findfirst(q -> q["id"] == id, x["results"]["quantities"]) - 1)"
 @testset "one change in a saved sphere" begin

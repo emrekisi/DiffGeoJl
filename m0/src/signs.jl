@@ -33,7 +33,12 @@ meet(a::Signs, b::Signs)::Signs = a[1] & b[1] == a[1] ? a :
     a[1] & b[1] == b[1] ? b : (a[1] & b[1], because(a[2], b[2]))
 
 # --- intervals ---
-"Interval with exact end points. `nothing` means unbounded."
+"""
+    Interval(lower, upper, lower_open, upper_open)
+
+Interval with exact end points. `nothing` means unbounded. The last two arguments say whether an end
+is left out, so `Interval(num(0), num(1), false, true)` contains 0 but not 1.
+"""
 struct Interval
     lo::Union{Nothing,Ex}
     hi::Union{Nothing,Ex}
@@ -48,6 +53,7 @@ function text(i::Interval)
     string(i.lo_open || i.lo === nothing ? "(" : "[", i.lo === nothing ? "-inf" : text(i.lo), ", ",
         i.hi === nothing ? "inf" : text(i.hi), i.hi_open || i.hi === nothing ? ")" : "]")
 end
+Base.show(io::IO, i::Interval) = print(io, text(i))
 
 function enclosure_sign(c::Ctx, a::Ex)::Signs
     e = setprecision(BigFloat, 256) do

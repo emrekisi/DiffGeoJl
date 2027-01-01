@@ -20,6 +20,12 @@ using PrecompileTools: @compile_workload
 
 const SCHEMA = "diffgeojl-m0/1"
 const RULES_VERSION = "m0-rules/2"
+"""
+The version in `m0/Project.toml`, as archives and records name it. DiffGeoJl includes these source
+files, and there `pkgversion` would give the version of DiffGeoJl.
+"""
+const PROTOTYPE_VERSION = VersionNumber(TOML.parsefile(joinpath(@__DIR__, "..", "Project.toml"))["version"])
+include_dependency("../Project.toml")
 
 include("expr.jl")
 include("parser.jl")

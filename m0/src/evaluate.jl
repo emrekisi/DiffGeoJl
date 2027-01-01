@@ -122,6 +122,8 @@ function sample_point(p::Problem, constants, ys)
 end
 
 """
+    connected_edges(q, samples)
+
 Edges of a sampled curve that may be drawn. An edge is `true` only when both ends
 are valid and every condition and joint inequality is proved on the whole closed
 parameter interval between them, so a hole between two samples breaks the line.

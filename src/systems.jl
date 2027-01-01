@@ -99,13 +99,30 @@ function first_order_system(rates, time::Pair{Symbol,Interval}, unknowns::Pair{S
     FirstOrderSystem(p, Tuple(fs), all(holds, ks) ? :valid_on_domain : :conditional, Tuple(ks))
 end
 
-"Name of the independent variable of a system."
+"""
+    parameter(s)
+
+Name of the independent variable of a system, a problem or a numerical solution.
+"""
 parameter(s::FirstOrderSystem) = s.problem.parameters[1]
-"Names of the unknown functions, in order."
+"""
+    unknowns(s)
+
+Names of the unknown functions of a system, a problem or a numerical solution, in order.
+"""
 unknowns(s::FirstOrderSystem) = s.problem.parameters[2:end]
-"Declared intervals of the independent variable and of the unknowns, in order. Joint relations restrict them further."
+"""
+    domain(s::FirstOrderSystem)
+
+Declared intervals of the independent variable and of the unknowns, in order. Joint relations
+restrict them further.
+"""
 domain(s::FirstOrderSystem) = s.problem.domain
-"The right sides of the equations as expressions, in the order of the unknowns."
+"""
+    rates(s)
+
+The right sides of the equations as expressions, in the order of the unknowns.
+"""
 rates(s::FirstOrderSystem) = s.rates
 Base.:(==)(a::FirstOrderSystem, b::FirstOrderSystem) = a.rates == b.rates && a.problem == b.problem
 Base.hash(s::FirstOrderSystem, h::UInt) = hash(s.rates, hash(s.problem.parameters, h))

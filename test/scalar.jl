@@ -243,14 +243,24 @@ end
 end
 
 @testset "what Symbolics.jl does with this class" begin
-    # Recorded for the pinned version. Without further packages its solver has no answer for a
-    # numerical or a symbolic coefficient. The guide describes the results with Nemo and SymPy.
-    S = M0.Symbolics
-    @test pkgversion(S) == v"7.0.2"
+    # Without further packages its solver has no answer for a numerical or a symbolic coefficient. The
+    # guide describes the results with Nemo and SymPy. This was recorded for three versions, the one that
+    # the manifests of this repository fix and two that Julia chose in new projects. Another project can
+    # contain a version that behaves differently. That is no fault of this package and is only reported.
+    S = M0.Symbolics; version = pkgversion(S); recorded = (v"7.0.2", v"7.56.5", v"7.56.11")
+    here = normpath(@__DIR__, ".."); own = startswith(normpath(Base.active_project()), here)
+    own && @test version == recorded[1]
     τ, A, B, Y = S.variable.((:t, :a, :b, :y))
     message(p, q) = try string(S.symbolic_solve_ode(S.SymbolicLinearODE(Y, τ, [p], q))) catch e; sprint(showerror, e) end
-    @test occursin("Nemo is required", message(2, 1)) && occursin("Nemo is required", message(0, 1))
-    @test occursin("sympy_integrate", message(-A, B))
+    numerical = occursin("Nemo is required", message(2, 1)) && occursin("Nemo is required", message(0, 1))
+    symbolic = occursin("sympy_integrate", message(-A, B))
     # Its test for a homogeneous equation asks for variables, so a constant forcing passes as zero.
-    @test S.is_homogeneous(S.SymbolicLinearODE(Y, τ, [2], 1)) && !S.is_homogeneous(S.SymbolicLinearODE(Y, τ, [2], B))
+    forcing = S.is_homogeneous(S.SymbolicLinearODE(Y, τ, [2], 1)) && !S.is_homogeneous(S.SymbolicLinearODE(Y, τ, [2], B))
+    if version in recorded
+        @test numerical
+        @test symbolic
+        @test forcing
+    else
+        @info "Symbolics.jl $version was not examined for M3.md. Does it behave as recorded?" numerical symbolic forcing
+    end
 end

@@ -37,7 +37,8 @@ and the revision. Two results with equal digests and versions come from the same
 function read_environment()::Data
     root = pkgdir(DiffGeoJl); files = filter(f -> isfile(joinpath(root, f)), source_files(root)); versions = Data(k => M0.environment()[k] for k in ("julia", "Symbolics", "SymbolicUtils"))
     list = join(("$f $(file_digest(joinpath(root, f)))\n" for f in files)); manifest = joinpath(root, "web", "Manifest.toml")
-    for (name, m) in ("DiffGeoJl" => DiffGeoJl, "M0Trial" => M0, "DiffGeoJlEngine" => @__MODULE__, "OrdinaryDiffEqTsit5" => parentmodule(Tsit5), "OrdinaryDiffEqVerner" => parentmodule(Vern9), "JSON" => JSON)
+    versions["M0Trial"] = string(M0.PROTOTYPE_VERSION)          # its sources are a part of DiffGeoJl
+    for (name, m) in ("DiffGeoJl" => DiffGeoJl, "DiffGeoJlEngine" => @__MODULE__, "OrdinaryDiffEqTsit5" => parentmodule(Tsit5), "OrdinaryDiffEqVerner" => parentmodule(Vern9), "JSON" => JSON)
         versions[name] = string(pkgversion(m))
     end
     Data("versions" => versions, "platform" => "$(Sys.iswindows() ? "Windows" : Sys.isapple() ? "macOS" : string(Sys.KERNEL)) $(Sys.ARCH)", "rules" => M0.RULES_VERSION, "revision" => revision_of(root), "source" => "sha256:" * bytes2hex(SHA.sha256(list)),

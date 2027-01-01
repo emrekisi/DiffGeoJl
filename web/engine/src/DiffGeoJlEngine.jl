@@ -12,13 +12,13 @@ DiffGeoJl and from the solvers of OrdinaryDiffEq.
 """
 module DiffGeoJlEngine
 
-import DiffGeoJl, M0Trial as M0
+import DiffGeoJl, DiffGeoJl.M0Trial as M0
 import DiffGeoJl: curvature, torsion, speed, metric
 using DiffGeoJl: Curve, Surface, InitialValueProblem, Quantity, VectorQuantity, ArrayQuantity, PrincipalCurvatures, FrenetFrame, SampleGrid, FigureDescription,
     PatchLayer, PathLayer, ArrowLayer, PointLayer, Panel, NumericalSolution, SolutionCheck, ExactSolution, GeodesicEquations, FormalIntegral, ArcCoordinate, ArcValue,
     curve, surface, first_order_system, initial_value_problem, Ex, Relation, Interval, num, var, text, parse_expression, parse_relation, closed_interval,
     ProblemError, LimitError, ParseError, BackendError, UndefinedExpression, evaluate_at, sample_grid
-using M0Trial: Problem, Condition, Requirement, variables, brief, holds, substitute, isconst
+using DiffGeoJl.M0Trial: Problem, Condition, Requirement, variables, brief, holds, substitute, isconst
 using OrdinaryDiffEqTsit5: Tsit5
 using OrdinaryDiffEqVerner: Vern9
 using PrecompileTools: @compile_workload

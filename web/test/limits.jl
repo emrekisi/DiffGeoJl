@@ -1,7 +1,8 @@
 include("client.jl")
 
 # The limits of the service: time, memory, expiry, a process that ends or does not start, and the end of the service
-# itself. Every case has a service of its own, and all of them run side by side.
+# itself. Every case has a service of its own, and all of them run side by side. Some expect a result within a few
+# seconds. They can fail if the computer is busy with something else.
 pid(s) = getpid(s.workers[1].process)
 status(p, id) = ask(p, "GET", "api/jobs/$id").status
 "Call `f` with a service that has one process."
@@ -18,7 +19,9 @@ end
 
 const CASES = Dict{String,Task}(
     "time" => Threads.@spawn(serving(; time_limit=8) do s
-        p = Page(s); first_ = pid(s); x, record = calculated(p, heavy()); id = x["id"]; words = String(W.read_zip(ask(p, "GET", "api/jobs/$id/archive").body; most=10^8)["README.md"]); y, _ = calculated(p, preset("inflection")); (; x, record, words, y, replaced=pid(s) != first_ && !exists(first_))
+        p = Page(s); first_ = pid(s); x, record = calculated(p, heavy()); archive = ask(p, "GET", "api/jobs/$(x["id"])/archive")
+        told = archive.status == 200 && occursin("The calculation was stopped", String(W.read_zip(archive.body; most=10^8)["README.md"]))
+        y, _ = calculated(p, preset("inflection")); (; x, record, archive=archive.status, told, y, replaced=pid(s) != first_ && !exists(first_))
     end),
     # What an empty process needs depends on the computer. The limit is 90 MB above it, and the calculation needs more.
     "memory" => Threads.@spawn(serving(; workers=0, wait=false) do s
@@ -62,26 +65,79 @@ function without_engine()
     end
 end
 
+# Each condition is a test of its own, so that a failure names it and shows the values. Of the archive only the status of
+# the answer and the result of the search are kept, because a failure would print its contents.
 @testset "time" begin
-    r = outcome("time"); @test r.x["status"] == "time_limit" && 7.5 < r.x["seconds"] < 11 && occursin("--time-limit", r.x["message"]) && r.record["outcome"] == Data("status" => "stopped", "reason" => r.x["message"])
-    @test !isempty(r.record["results"]["quantities"]) && occursin("The calculation was stopped", r.words) && r.y["status"] == "finished" && r.replaced
+    r = outcome("time")
+    @test r.x["status"] == "time_limit"
+    @test 7.5 < r.x["seconds"] < 11
+    @test occursin("--time-limit", r.x["message"])
+    @test r.record["outcome"] == Data("status" => "stopped", "reason" => r.x["message"])
+    @test !isempty(r.record["results"]["quantities"])
+    @test r.archive == 200
+    @test r.told                                                    # the archive says that the calculation was stopped
+    @test r.y["status"] == "finished"                               # the next calculation, with the same limit in a new process
+    @test r.replaced
 end
 @testset "memory" begin
-    r = outcome("memory"); @test r.x["status"] == "memory_limit" && occursin("--memory-limit", r.x["message"]) && r.record["outcome"]["status"] == "stopped" && r.again
+    r = outcome("memory")
+    @test r.x["status"] == "memory_limit"
+    @test occursin("--memory-limit", r.x["message"])
+    @test r.record["outcome"]["status"] == "stopped"
+    @test r.again
 end
 @testset "expiry" begin
-    r = outcome("expiry"); @test r.before == r.late == 200 && r.results == 404 && r.clients == (true, false)                    # the page that was used is still known
+    r = outcome("expiry")
+    @test r.before == r.late == 200
+    @test r.results == 404
+    @test r.clients == (true, false)                                # the page that was used is still known
 end
 @testset "a process that ends" begin
-    r = outcome("crash"); @test r.x["status"] == "failed" && r.x["message"] == "The calculation process ended unexpectedly." && r.record["outcome"]["status"] == "stopped" && r.y["status"] == "finished" && r.idle && r.z["status"] == "finished" && r.alone
-    r = outcome("too small"); @test r.x["status"] == "memory_limit" && r.ended
-    foreach(fetch, values(CASES)); r = redirect_stderr(without_engine, devnull); @test r.x["status"] == "failed" && r.x["message"] == W.NO_PROCESS && r.state == "unavailable" && r.refused.status == 503 && r.page == 200
+    r = outcome("crash")
+    @test r.x["status"] == "failed"
+    @test r.x["message"] == "The calculation process ended unexpectedly."
+    @test r.record["outcome"]["status"] == "stopped"
+    @test r.y["status"] == "finished"
+    @test r.idle
+    @test r.z["status"] == "finished"
+    @test r.alone
+end
+@testset "a process that is too large" begin
+    r = outcome("too small")
+    @test r.x["status"] == "memory_limit"
+    @test r.ended
+end
+@testset "a process that does not start" begin
+    # This case changes a variable of the environment, so it waits for the others. If one of them broke off, its own tests say so.
+    foreach(t -> wait(t; throw=false), values(CASES)); r = redirect_stderr(without_engine, devnull)
+    @test r.x["status"] == "failed"
+    @test r.x["message"] == W.NO_PROCESS
+    @test r.state == "unavailable"
+    @test r.refused.status == 503
+    @test r.page == 200
 end
 @testset "many pages" begin
-    r = outcome("many"); @test r.n == W.BOUNDS.clients && count(==(404), r.known) == W.BOUNDS.clients && count(==(401), r.known) == 6 && all(==(404), r.known[end-20:end])             # some of the oldest ones were forgotten
+    r = outcome("many")
+    @test r.n == W.BOUNDS.clients
+    @test count(==(404), r.known) == W.BOUNDS.clients
+    @test count(==(401), r.known) == 6
+    @test all(==(404), r.known[end-20:end])                         # some of the oldest ones were forgotten
 end
-@testset "start and end" begin
-    r = outcome("port"); @test r.taken[1] == 2 && occursin("Port $(r.port) cannot be used.", r.taken[2]) && r.address == "http://127.0.0.1:$(r.port)/"
-    a, b, c = outcome("options"); @test a[1] == b[1] == c[1] == 2 && occursin("--port takes a whole number from 0 to 65535", a[2]) && occursin("from 1 to 8", b[2]) && occursin("--public is not known", c[2])
-    r = outcome("killed"); @test r.alive && r.ended
+@testset "a port in use" begin
+    r = outcome("port")
+    @test r.taken[1] == 2
+    @test occursin("Port $(r.port) cannot be used.", r.taken[2])
+    @test r.address == "http://127.0.0.1:$(r.port)/"
+end
+@testset "wrong options" begin
+    a, b, c = outcome("options")
+    @test a[1] == b[1] == c[1] == 2
+    @test occursin("--port takes a whole number from 0 to 65535", a[2])
+    @test occursin("from 1 to 8", b[2])
+    @test occursin("--public is not known", c[2])
+end
+@testset "a service that is killed" begin
+    r = outcome("killed")
+    @test r.alive
+    @test r.ended
 end

@@ -9,3 +9,10 @@ include("../guide_setup.jl")
     drawing = Set(first.(typed[k:end]))
     cd(() -> check_sessions(typed; equal=nearly, checked=in(drawing)), mktempdir())
 end
+
+@testset "sessions of tutorials/geodesic.md" begin
+    typed = sessions(page("tutorials/geodesic.md"))
+    @test length(typed) >= 25
+    folder = mktempdir(); cd(() -> check_sessions(typed; equal=nearly), folder)
+    @test sort(readdir(folder)) == ["geodesics.png", "geodesics.png.toml"]
+end

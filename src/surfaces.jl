@@ -47,9 +47,17 @@ function surface(coordinates, a::Pair{Symbol,Interval}, b::Pair{Symbol,Interval}
     Surface(statement(:surface, [a.first, b.first], xs, [a.second, b.second]; constants, assumptions, joint), normal)
 end
 
-"Names of the two parameters, in order."
+"""
+    parameters(s::Surface)
+
+Names of the two parameters, in order.
+"""
 parameters(s::Surface) = s.problem.parameters
-"Declared intervals of the two parameters, in order. Joint relations restrict them further."
+"""
+    domain(s::Surface)
+
+Declared intervals of the two parameters, in order. Joint relations restrict them further.
+"""
 domain(s::Surface) = s.problem.domain
 coordinates(s::Surface) = s.problem.components
 Base.:(==)(a::Surface, b::Surface) = a.normal === b.normal && a.problem == b.problem

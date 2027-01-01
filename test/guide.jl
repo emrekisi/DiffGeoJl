@@ -11,22 +11,26 @@ const GUIDES = [name => page(name) for name in ("M1.md", "M2.md", "M3.md", "M4.m
     check_sessions(typed)
 end
 
-@testset "sessions of README.md" begin
-    typed = sessions(page("README.md"))
+@testset "sessions of $name" for name in ("README.md", "INSTALL.md")
+    typed = sessions(page(name))
     @test !isempty(typed)
     check_sessions(typed)
 end
 
-"The anchor that a heading gets on GitHub."
-anchor(h) = replace(filter(c -> isletter(c) || isdigit(c) || c in " -_", lowercase(h)), ' ' => '-')
-@testset "links of $name" for (name, text) in [GUIDES; "README.md" => page("README.md")]
-    links = [(l[1], l[2]) for l in eachmatch(r"\]\(([^)#:]*)(?:#([^)]+))?\)", text)]
-    @test !isempty(links)
-    for (file, place) in links
-        @test ispath(joinpath(ROOT, file))
-        place === nothing && continue
-        headings = [anchor(h[1]) for h in eachmatch(r"^#+ (.+)$"m, isempty(file) ? text : page(file))]
-        @test place in headings
+"All pages of the package, without the ones of the published explorer in `docs/`."
+documents() = [replace(joinpath(folder, f), '\\' => '/') for folder in ("", "m0", "m0/requests", "reference", "tutorials")
+    for f in readdir(joinpath(ROOT, folder)) if endswith(f, ".md")]
+@testset "links" begin
+    pages = documents()
+    @test issubset([first.(GUIDES); "README.md"; "reference/README.md"; "tutorials/helix.md"], pages)
+    @testset "$name" for name in pages
+        found = links(name)
+        @test !isempty(found) || name == "m0/requests/README.md"
+        for (file, place) in found
+            ok = ispath(joinpath(ROOT, file)) && (place === nothing || place in anchors(file))
+            ok || println("$name has a broken link to ", file, place === nothing ? "" : "#$place")
+            @test ok
+        end
     end
 end
 @testset "names" begin

@@ -436,8 +436,11 @@ evaluate_at(q::Quantity, xs::AbstractDict) = evaluate_checked(q, M0.read_point(q
     sample(q, points; constants, T=Float64, tolerance=sqrt(eps(T)))
 
 Floating-point values of a scalar result at exact points, with a status for each.
-`constants` gives every constant a value for this purpose. A value whose relative
-error against a 256-bit enclosure exceeds `tolerance` is withheld.
+`constants` gives every constant a value for this purpose. Each entry of the list has the
+fields `point`, `status`, `exact`, `value` and `relative_error`.
+
+The statuses are those of a [`PointResult`](@ref) and `:numerically_unresolved`. The latter
+withholds a value whose relative error against a 256-bit enclosure exceeds `tolerance`.
 """
 function sample(q::Quantity, points; constants=Dict{Symbol,Any}(), T::Type{<:AbstractFloat}=Float64, kw...)
     p = q.problem; m0(xs) = sound(() -> M0.sample(q, xs; constants, T, kw...))

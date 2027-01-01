@@ -225,17 +225,29 @@ function evaluate_at(c::Curve, xs::Pair...)
     evaluate_at(place, xs...)
 end
 
-"First derivative of the coordinates (do Carmo, §1-2, p. 2)."
+"""
+    velocity(c)
+
+First derivative of the coordinates (do Carmo, §1-2, p. 2).
+"""
 velocity(c::Curve) = velocity(c, c.dimension)
 velocity(c::Curve, n) = vector_quantity(c.problem, "velocity", n) do p
     i = local_trees(p, 1); i.reqs, () -> i.x1[1:n]
 end
-"Second derivative with respect to the given parameter."
+"""
+    acceleration(c)
+
+Second derivative with respect to the given parameter.
+"""
 acceleration(c::Curve) = acceleration(c, c.dimension)
 acceleration(c::Curve, n) = vector_quantity(c.problem, "acceleration", n) do p
     i = local_trees(p, 2); i.reqs, () -> i.x2[1:n]
 end
-"Third derivative with respect to the given parameter."
+"""
+    third_derivative(c)
+
+Third derivative with respect to the given parameter.
+"""
 third_derivative(c::Curve) = third_derivative(c, c.dimension)
 third_derivative(c::Curve, n) = vector_quantity(c.problem, "third derivative", n) do p
     i = local_trees(p, 3); i.reqs, () -> i.x3[1:n]
@@ -281,7 +293,11 @@ binormal(c::Curve) = vector_quantity(c.problem, "binormal", 3; convention=FRAME_
     vcat(i.reqs, regular(i.v2), curved(i.w2)), () -> over(i.w, magnitude(p.ctx, i.w))
 end
 
-"Speed |x'| with respect to the given parameter (do Carmo, §1-3, p. 6)."
+"""
+    speed(c)
+
+Speed |x'| with respect to the given parameter (do Carmo, §1-3, p. 6). It is zero at a stationary point.
+"""
 speed(c::Curve) = presented(speed_of(c.problem))
 speed_of(p::Problem) = guarded(p, "speed") do
     i = local_trees(p, 1)

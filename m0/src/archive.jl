@@ -141,7 +141,7 @@ function respond(r::Request, qs)
 end
 environment() = Dict{String,Any}("julia" => string(VERSION), "platform" => Sys.MACHINE,
     "Symbolics" => string(pkgversion(Symbolics)), "SymbolicUtils" => string(pkgversion(SymbolicUtils)),
-    "prototype" => string(pkgversion(@__MODULE__)))
+    "prototype" => string(PROTOTYPE_VERSION))
 run_request(r::Request) = Dict{String,Any}("request" => request_data(r), "response" => respond(r),
     "environment" => environment())
 run_request(path::AbstractString) = run_request(load_request(path))

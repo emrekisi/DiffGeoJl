@@ -2,6 +2,8 @@
 
 M0Trial computes exact local quantities for curves and surfaces in Julia. Each formula retains its restrictions. It covers milestone M0 only. Names, file formats and behaviour may change. The prototype runs locally on trusted input.
 
+[DiffGeoJl](../README.md) includes the source files of this directory as its module `DiffGeoJl.M0Trial`. The directory is also a package of its own, with its own environment, tests and file format. Both use the same files, so there is only one version of them.
+
 ## Run it
 
 Use Julia 1.12. Run these commands from the m0 directory.

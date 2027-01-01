@@ -144,7 +144,9 @@ function answer(s::Service, http::HTTP.Stream)::Answer
     j.task == "review" && refuse(404, "A review has no files."); waits_or_runs(j) && refuse(409, "The calculation is not finished yet.")
     if m[2] !== nothing
         allow("GET", "POST"); more = view_files(method == "POST" ? read_body(http, 2LIMITS.image_bytes) : UInt8[])
-        return aside(() -> download(file_stem(j) * ".zip", "application/zip", write_zip(files_of(j; more))))
+        return aside() do
+            files = files_of(j; more); download(file_stem(j) * ".zip", "application/zip", write_zip(files))      # refuses before the name is needed
+        end
     end
     allow("GET"); files = Dict(aside(() -> files_of(j))); haskey(files, m[3]) || refuse(404, "The result has no file with this name.")
     contents = files[m[3]]; download("$(file_stem(j))-$(replace(m[3], '/' => '-'))", type_of(m[3]), contents isa AbstractString ? Vector{UInt8}(contents) : contents)

@@ -2,17 +2,30 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-[Guide to curves](M1.md) · [Guide to surfaces](M2.md) · [Guide to differential equations](M3.md) · [Guide to figures](M4.md) · [Guide to the calculator](M5.md) · [Examples](examples) · [Tests](test) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
+[Installation](INSTALL.md) · [Tutorials](tutorials/README.md) · [API reference](reference/README.md) · [Calculator](M5.md) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
+
+Guides to [curves](M1.md), [surfaces](M2.md), [differential equations](M3.md) and [figures](M4.md) · [Examples](examples) · [Tests](test) · [State of the release](RELEASE.md)
 
 DiffGeoJl studies parametrized curves and surfaces in Euclidean three-space. Each symbolic calculation keeps its domain restrictions alongside the formula. For example, cancelling $t/t$ in a curve must preserve the exclusion at $t = 0$.
 
-**Current milestone — M5.** The Julia project at the repository root covers curves, surface patches, differential equations and figures. A [calculator in your browser](#use-the-calculator) makes them available without writing Julia code. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
+**Current milestone — M6, a local release candidate.** The package covers curves, surface patches, differential equations and figures. You can [add it to a project of your own](#use-it-in-your-project). A [calculator in your browser](#use-the-calculator) makes them available without writing Julia code. For plane and space curves it computes derivatives, speed, unsigned curvature, torsion, Frenet frames and arc length ([scope and limitations](M1.md#limitations)). For parametrized surface patches it computes both fundamental forms, the unit normal, the shape operator, the Gaussian, mean and principal curvatures with their directions, and the Christoffel symbols ([scope and limitations](M2.md#limitations)). You can change parameters and coordinates, reverse a normal and compare conventions.
 
 For explicit first-order systems it checks proposed solutions exactly, solves $y' = ay + b$ in both cases $a \ne 0$ and $a = 0$, and derives the geodesic equations of a patch from its Christoffel symbols. On request it integrates them numerically with OrdinaryDiffEq.jl and reports detected chart exits and uncertain states. The core package works without a numerical solver. A solver can reach the requested time even when the exact solution blows up there. See [how to interpret a result](M3.md#how-a-run-ends) and the [limits near singularities](M3.md#limitations).
 
 A figure starts from samples at exact parameter values. For each quantity the package decides at which nodes it exists and between which neighbouring nodes it is proved to exist. Lines and surfaces break where that proof is missing, even if the hole lies between two good samples. The samples, colours, camera, legend and caption are data that can be checked without a display. GLMakie draws them in space with a depth test, and CairoMakie writes plane figures as SVG or PDF ([scope and limitations](M4.md#limitations)). A record of the settings is written beside every image unless you decline it.
 
-DiffGeoJl 0.1.0-DEV is unregistered. The package name, API and licence are provisional. Use trusted local inputs only.
+DiffGeoJl 0.1.0-DEV is not registered, and its name and API are provisional. No licence has been chosen yet. Use trusted local inputs only.
+
+## Use it in your project
+
+Start Julia 1.12 in the folder of your project with `julia --project=.` and add one commit of the repository.
+
+```julia
+using Pkg
+Pkg.add(url="C:/path/to/DiffGeoJl", rev="0123456789abcdef0123456789abcdef01234567")
+```
+
+The address is that of the repository or of a clone on your computer, and `rev` is the full number of the commit. Your project then has one new dependency, and its manifest records exactly this state of the package. [Installation](INSTALL.md) explains how to begin with the tested versions, how to repeat a calculation elsewhere and what the optional packages do. The [tutorials](tutorials/README.md) begin with such a project.
 
 ## Use the calculator
 
@@ -68,7 +81,7 @@ The figures show both unit normals of a sphere of radius 2, whose legend gives t
 
 [Move a point to a pole](https://emrekisi.github.io/DiffGeoJl/) of the sphere of radius two. The polar parametrization loses rank. In a graph chart at the same pole the Gaussian curvature is $1/4$. Try the helix under two torsion signs, change the speed along a circle or examine the gap in a punctured line.
 
-The site displays saved samples from the [M0 prototype](m0/README.md), which has its own environment. Keep the `m0` directory alongside the root project, which uses it as a local dependency.
+The site displays saved samples from the [M0 prototype](m0/README.md), which has its own environment. DiffGeoJl contains the same source files as its module `DiffGeoJl.M0Trial`.
 
 To reproduce the site samples, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
 
@@ -149,13 +162,14 @@ Here $v$ and $v \times a$ are nonzero everywhere. On a regular straight line the
 | Differential equations (M3) | First-order systems, $y' = ay + b$, geodesic equations, numerical trajectories on request | Unrolled cylinder, great circles, a chart that ends and a singular boundary |
 | Figures (M4) | Checked samples of curves, moving frames, surface patches and geodesics, drawn on request | Sphere with both normals, saddle, a computed geodesic beside the developed line |
 | Web calculator (M5) | Forms for curves, patches and equations, figures to turn, tables, archives and their repetition, on your own computer | The three worked examples of its guide, edits, holes and exits |
+| Release candidate (M6) | Installation by revision in other projects, API reference, tutorials, [local checks](CONTRIBUTING.md#check-your-changes) and a [guide to the local service](DEPLOY.md) | A new project that adds one commit and runs all tests |
 | Later | Parallel transport, Jacobi fields and curves with given curvature and torsion | Transport around a circle of latitude |
 
-The next milestone is a release candidate with an API reference and tutorials.
+The next milestone is a trial of the calculator on a server. The [state of the release](RELEASE.md) lists what was tested, the known limitations and the decisions that are open.
 
 ## Contributing a mathematical example
 
-[Open an issue](https://github.com/emrekisi/DiffGeoJl/issues/new) with a parametrization, its domain, the convention you use and an expected result. Please include a reference with a section or equation number. A case where a formula breaks down is especially useful for designing tests.
+[Open an issue](https://github.com/emrekisi/DiffGeoJl/issues/new) with a parametrization, its domain, the convention you use and an expected result. Please include a reference with a section or equation number. A case where a formula breaks down is especially useful for designing tests. The [contribution guide](CONTRIBUTING.md) says how to change the code and check it, and [how to cite](CITING.md) what to name in a publication.
 
 ## Mathematical reference
 

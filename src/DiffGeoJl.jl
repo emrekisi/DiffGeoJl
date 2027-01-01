@@ -8,11 +8,11 @@ geodesic equations of a patch (milestone M3), and figures from checked samples
 (milestone M4). Every result keeps the domain and the hypotheses it needs. The
 module name and the API are provisional.
 
-The expression trees, conditions and sign rules come from the M0 prototype in
-`m0/`, loaded as the package `M0Trial`. This module adds moving frames, arc
-length, changes of parameter, both fundamental forms, the shape operator,
-principal curvatures, the Christoffel symbols, initial value problems and the
-check of their solutions.
+The expression trees, conditions and sign rules come from the M0 prototype. Its
+source files in `m0/src` are part of this package, as the module
+`DiffGeoJl.M0Trial`. The other files add moving frames, arc length, changes of
+parameter, both fundamental forms, the shape operator, principal curvatures, the
+Christoffel symbols, initial value problems and the check of their solutions.
 
 Everything above is exact and needs no numerical solver. `numerical_solution`
 integrates a system on request. It works after a package such as
@@ -30,13 +30,17 @@ module DiffGeoJl
 
 import MultivariatePolynomials as MP
 using PrecompileTools: @compile_workload
-import M0Trial as M0
-import M0Trial: text, speed, curvature, torsion, metric, area_density, gaussian_curvature, christoffel, rank_at
-using M0Trial: Ex, var, num, PI, Relation, Interval, open_interval, closed_interval, real_line,
+
+# The prototype in `m0/` is also a package of its own. It is not registered, and Julia cannot find such a
+# dependency when this package is added from a Git revision. Therefore its files are included here.
+include("../m0/src/M0Trial.jl")
+import .M0Trial as M0
+import .M0Trial: text, speed, curvature, torsion, metric, area_density, gaussian_curvature, christoffel, rank_at
+using .M0Trial: Ex, var, num, PI, Relation, Interval, open_interval, closed_interval, real_line,
     parse_expression, parse_relation, connected_edges, Limits, Problem, Quantity,
     Condition, Requirement, PointResult, ProblemError, LimitError, ParseError, BackendError,
     UndefinedExpression, Enclosure, RankReport
-using M0Trial: Q, Ctx, Poly, Rat, POS, NEG, ZERO, ANY, substitute, variables, poly_ex, holds,
+using .M0Trial: Q, Ctx, Poly, Rat, POS, NEG, ZERO, ANY, substitute, variables, poly_ex, holds,
     input_conditions, derivative_conditions, derivative_ex, enclose, terms_of, monomial_powers,
     isconst, constval, brief, rational_value, because
 

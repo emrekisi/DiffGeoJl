@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "3f455f2b8775fc7cb4feba3f259d29123928d7b2"
+project_hash = "d463f9438cb4cf8592cf4e9921865ad3f2fde250"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "8be2ae325471fc20b11c27bb34b518541d07dd3a"
@@ -287,7 +287,7 @@ version = "6.218.0"
     Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 
 [[deps.DiffGeoJl]]
-deps = ["M0Trial", "MultivariatePolynomials", "PrecompileTools"]
+deps = ["DynamicPolynomials", "LinearAlgebra", "MultivariatePolynomials", "PrecompileTools", "SymbolicUtils", "Symbolics", "TOML"]
 path = ".."
 uuid = "4726a1e7-2312-4db4-a76d-c5aa2eefb409"
 version = "0.1.0-DEV"
@@ -306,13 +306,13 @@ version = "0.1.0-DEV"
     SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 
 [[deps.DiffGeoJlEngine]]
-deps = ["CodecZlib", "DiffGeoJl", "JSON", "M0Trial", "OrdinaryDiffEqTsit5", "OrdinaryDiffEqVerner", "PrecompileTools", "SHA"]
+deps = ["CodecZlib", "DiffGeoJl", "JSON", "OrdinaryDiffEqTsit5", "OrdinaryDiffEqVerner", "PrecompileTools", "SHA"]
 path = "engine"
 uuid = "dcd9dee7-af8d-4073-ae00-d8f972efee21"
 version = "0.1.0-DEV"
 
 [[deps.DiffGeoJlWeb]]
-deps = ["Base64", "CodecZlib", "DiffGeoJl", "DiffGeoJlEngine", "HTTP", "JSON", "M0Trial", "PrecompileTools", "Random", "SHA", "Sockets", "Test"]
+deps = ["Base64", "CodecZlib", "DiffGeoJl", "DiffGeoJlEngine", "HTTP", "JSON", "PrecompileTools", "Random", "SHA", "Sockets", "Test"]
 path = "."
 uuid = "01febd57-49cd-4a5a-af9f-3c587b409eeb"
 version = "0.1.0-DEV"
@@ -670,12 +670,6 @@ deps = ["Dates", "Logging"]
 git-tree-sha1 = "0edd032d77e7582cb40e13f6873d1bdb1c0fd013"
 uuid = "e6f89c97-d47a-5376-807f-9c37f3926c36"
 version = "1.3.0"
-
-[[deps.M0Trial]]
-deps = ["DynamicPolynomials", "LinearAlgebra", "MultivariatePolynomials", "PrecompileTools", "SymbolicUtils", "Symbolics", "TOML"]
-path = "../m0"
-uuid = "33ce3065-6714-41f0-b727-7de95b79819b"
-version = "0.0.2"
 
 [[deps.MacroTools]]
 git-tree-sha1 = "1e0228a030642014fe5cfe68c2c0a818f9e3f522"

@@ -362,7 +362,11 @@ function Base.show(io::IO, v::InverseValue)
     isempty(v.reason) || print(io, "\n    reason: ", v.reason)
 end
 
-"The same parametrization with constants replaced by exact values. Everything is examined again."
+"""
+    specialize(q::ArcLengthParametrization, :a => 2, ...)
+
+The same parametrization with constants replaced by exact values. Everything is examined again.
+"""
 function specialize(q::ArcLengthParametrization, values::Pair...)
     isempty(values) && return q
     env, _ = constant_values(q.original.problem, values)

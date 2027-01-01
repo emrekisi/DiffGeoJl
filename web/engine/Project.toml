@@ -6,7 +6,6 @@ version = "0.1.0-DEV"
 CodecZlib = "944b1d66-785c-5afd-91f1-9de20f533193"
 DiffGeoJl = "4726a1e7-2312-4db4-a76d-c5aa2eefb409"
 JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
-M0Trial = "33ce3065-6714-41f0-b727-7de95b79819b"
 OrdinaryDiffEqTsit5 = "b1df2697-797e-41e3-8120-5422d3b24e4a"
 OrdinaryDiffEqVerner = "79d7bb75-1356-48c1-b8c0-6832512096c2"
 PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
@@ -14,12 +13,10 @@ SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 
 [sources]
 DiffGeoJl = {path = "../.."}
-M0Trial = {path = "../../m0"}
 
 [compat]
 CodecZlib = "0.7.8"
 JSON = "1.15"
-M0Trial = "0.0.2"
 OrdinaryDiffEqTsit5 = "1.12"
 OrdinaryDiffEqVerner = "1.14"
 PrecompileTools = "1.3.3"

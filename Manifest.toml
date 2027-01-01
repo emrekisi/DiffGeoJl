@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "8ff5e05a953644bc800bc376b7288ad9b1c1690f"
+project_hash = "f48c64a72622d166f72d55610a38c4a8f1ad6908"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "8be2ae325471fc20b11c27bb34b518541d07dd3a"
@@ -168,7 +168,7 @@ uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
 version = "1.11.0"
 
 [[deps.DiffGeoJl]]
-deps = ["M0Trial", "MultivariatePolynomials", "PrecompileTools"]
+deps = ["DynamicPolynomials", "LinearAlgebra", "MultivariatePolynomials", "PrecompileTools", "SymbolicUtils", "Symbolics", "TOML"]
 path = "."
 uuid = "4726a1e7-2312-4db4-a76d-c5aa2eefb409"
 version = "0.1.0-DEV"
@@ -356,12 +356,6 @@ version = "0.3.29"
 [[deps.Logging]]
 uuid = "56ddb016-857b-54e1-b83d-db4d58db5568"
 version = "1.11.0"
-
-[[deps.M0Trial]]
-deps = ["DynamicPolynomials", "LinearAlgebra", "MultivariatePolynomials", "PrecompileTools", "SymbolicUtils", "Symbolics", "TOML"]
-path = "m0"
-uuid = "33ce3065-6714-41f0-b727-7de95b79819b"
-version = "0.0.2"
 
 [[deps.MacroTools]]
 git-tree-sha1 = "1e0228a030642014fe5cfe68c2c0a818f9e3f522"

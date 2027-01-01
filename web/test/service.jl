@@ -83,7 +83,9 @@ end
     @test ask(p, "GET", "api/jobs/$(jobs[1])/archive").status == 409 && ask(p, "GET", "api/jobs/$(jobs[4])/files/record.json").status == 409
     other = new_job(q, preset("inflection")); last_ = new_job(q, preset("inflection"), "review"); follow(p, jobs[1]; until=x -> x["next"] >= 6)
     # A waiting job leaves the queue at once. For a running one the process is ended and replaced, and what it had finished stays.
-    @test ask(p, "DELETE", "api/jobs/$(jobs[4])").status == 200 && state(p, jobs[4])["status"] == "cancelled" && isempty(state(p, jobs[4])["parts"]); t = time(); ask(p, "DELETE", "api/jobs/$(jobs[1])"); x, record = follow(p, jobs[1])
+    @test ask(p, "DELETE", "api/jobs/$(jobs[4])").status == 200 && state(p, jobs[4])["status"] == "cancelled" && isempty(state(p, jobs[4])["parts"])
+    for path in ("archive", "files/record.json"); r = ask(p, "GET", "api/jobs/$(jobs[4])/$path"); @test (r.status, data(r)["error"]) == (409, "Nothing was calculated yet."); end
+    t = time(); ask(p, "DELETE", "api/jobs/$(jobs[1])"); x, record = follow(p, jobs[1])
     @test x["status"] == "cancelled" && time() - t < 2 && record["outcome"]["status"] == "stopped" && haskey(record, "interpretation") && W.read_zip(ask(p, "GET", "api/jobs/$(jobs[1])/archive").body; most=10^8)["README.md"] |> String |> contains("The calculation was stopped")
     # The freed process takes the review first, then the page that has nothing running, then the older job.
     @test follow(q, last_)[1]["status"] == "finished" && follow(q, other)[1]["status"] == "finished" && state(p, jobs[2])["status"] == "running"

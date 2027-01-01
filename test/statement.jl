@@ -36,7 +36,7 @@ end
     @test Curve(p).dimension == 3
     @test_throws ProblemError Curve(M0.surface([t, u, 0], :t => line, :u => line))
     @test_throws ProblemError Curve(p, 2)                                     # not in the plane z = 0
-    r = M0.load_request(joinpath(pkgdir(M0), "requests", "hole.toml"))
+    r = M0.load_request(joinpath(pkgdir(DiffGeoJl), "m0", "requests", "hole.toml"))
     @test Curve(r.problem) isa Curve
 end
 

@@ -48,7 +48,7 @@ end
 # ---- plane figures as SVG ----
 const FONT = "'IBM Plex Sans','Segoe UI',Arial,sans-serif"
 const FAINT, BORDER, TICK_INK = "#ececec", "#8b9299", "#444444"
-"The sizes of a plane figure and of a graph. They are about as wide as a column of text, so the numbers stay readable in print and in a narrow window."
+# The sizes of a plane figure and of a graph. They are about as wide as a column of text, so the numbers stay readable in print and in a narrow window.
 const PLANE, GRAPH = (520, 440), (520, 360)
 "A number with two decimals for a place in the picture."
 fix(x) = (s = string(round(x; digits=2)); endswith(s, ".0") ? s[1:end-2] : s)

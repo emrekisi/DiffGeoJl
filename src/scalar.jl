@@ -248,10 +248,11 @@ end
 """
     sample(r::ExactSolution, points; constants, T=Float64, tolerance=sqrt(eps(T)))
 
-Floating-point values of an exact solution at exact values of the independent variable, by
-[`linear_flow`](@ref). Each value is compared with an enclosure of the exact formula, whose
-precision is raised until the enclosure is narrow. A value with a larger relative error than
-`tolerance` is withheld. `constants` gives every constant an exact value.
+Floating-point values of an exact solution at exact values of the independent variable. They
+are computed with a form of the solution that stays accurate where `a` is close to zero. Each
+value is compared with an enclosure of the exact formula, whose precision is raised until the
+enclosure is narrow. A value with a larger relative error than `tolerance` is withheld.
+`constants` gives every constant an exact value.
 """
 function sample(r::ExactSolution, points; constants=Dict{Symbol,Any}(), T::Type{<:AbstractFloat}=Float64,
                 tolerance=Float64(sqrt(eps(T))))

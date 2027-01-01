@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "3df82bb3844051132f1b286ec42a9e3592d8fbf1"
+project_hash = "a3e2e075219773bd1f13c81eaa839bc7df8cb65f"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "8be2ae325471fc20b11c27bb34b518541d07dd3a"
@@ -443,7 +443,7 @@ version = "6.218.0"
     Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 
 [[deps.DiffGeoJl]]
-deps = ["M0Trial", "MultivariatePolynomials", "PrecompileTools"]
+deps = ["DynamicPolynomials", "LinearAlgebra", "MultivariatePolynomials", "PrecompileTools", "SymbolicUtils", "Symbolics", "TOML"]
 path = ".."
 uuid = "4726a1e7-2312-4db4-a76d-c5aa2eefb409"
 version = "0.1.0-DEV"
@@ -1212,12 +1212,6 @@ deps = ["Dates", "Logging"]
 git-tree-sha1 = "0edd032d77e7582cb40e13f6873d1bdb1c0fd013"
 uuid = "e6f89c97-d47a-5376-807f-9c37f3926c36"
 version = "1.3.0"
-
-[[deps.M0Trial]]
-deps = ["DynamicPolynomials", "LinearAlgebra", "MultivariatePolynomials", "PrecompileTools", "SymbolicUtils", "Symbolics", "TOML"]
-path = "../m0"
-uuid = "33ce3065-6714-41f0-b727-7de95b79819b"
-version = "0.0.2"
 
 [[deps.MKL_jll]]
 deps = ["Artifacts", "IntelOpenMP_jll", "JLLWrappers", "LazyArtifacts", "Libdl", "oneTBB_jll"]

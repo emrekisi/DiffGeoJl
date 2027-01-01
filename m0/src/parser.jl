@@ -145,7 +145,12 @@ function check_exponents(a::Ex, lim::Limits)
     foreach(b -> check_exponents(b, lim), a.args)
 end
 
-"Read one expression in the portable grammar."
+"""
+    parse_expression(s)
+
+Read one expression in the portable grammar, for example `"a*cos(2*t)/3 + pi"`. A decimal number in
+the text is read exactly, so `"0.1"` is 1/10.
+"""
 function parse_expression(s::AbstractString; limits::Limits=LIMITS)
     r = Reader(s, limits)
     a = read_sum(r)
@@ -153,7 +158,11 @@ function parse_expression(s::AbstractString; limits::Limits=LIMITS)
     check_size(a, limits)
 end
 
-"Read `lhs op rhs` with op one of <, <=, >, >=, !=."
+"""
+    parse_relation(s)
+
+Read two expressions with one of the signs <, <=, >, >= or != between them, for example `"a > 0"`.
+"""
 function parse_relation(s::AbstractString; limits::Limits=LIMITS)
     r = Reader(s, limits)
     a = read_sum(r)

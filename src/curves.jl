@@ -9,7 +9,7 @@ const WIDE = Limits(max_nodes=50_000, max_depth=2_000, max_exponent=10_000, max_
 """
 A parametrized curve with its interval, hypotheses and torsion convention. Build
 one with [`curve`](@ref). `Curve(p)` accepts an M0 problem, for example one read
-with `M0Trial.load_request`.
+with `DiffGeoJl.M0Trial.load_request`.
 """
 struct Curve
     problem::Problem
@@ -42,11 +42,24 @@ function curve(coordinates, d::Pair{Symbol,Interval}; kw...)
     Curve(statement(:curve, [d.first], length(xs) == 2 ? Any[xs; num(0)] : xs, [d.second]; kw...), length(xs))
 end
 
-"Name of the parameter."
+"""
+    parameter(c::Curve)
+
+Name of the parameter.
+"""
 parameter(c::Curve) = only(c.problem.parameters)
-"Declared parameter interval."
+"""
+    domain(c::Curve)
+
+Declared parameter interval.
+"""
 domain(c::Curve) = only(c.problem.domain)
-"Coordinates as written, two for a plane curve."
+"""
+    coordinates(c::Curve)
+    coordinates(s::Surface)
+
+Coordinates as written, two for a plane curve and three otherwise.
+"""
 coordinates(c::Curve) = c.problem.components[1:c.dimension]
 Base.:(==)(a::Curve, b::Curve) = a.dimension == b.dimension && a.problem == b.problem
 Base.hash(c::Curve, h::UInt) = hash(c.problem.components, hash(c.problem.parameters, hash(c.dimension, h)))

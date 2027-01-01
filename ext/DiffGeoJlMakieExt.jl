@@ -114,7 +114,8 @@ function in_front!(plot!, c::Canvas, points)
     elseif length(points) * length(c.triangles) > MANY
         plot!(c.axes, Observable(points), (; depth_shift=CROWD_SHIFT))
     else
-        Makie.translate!(plot!(c.axes.blockscene, spots(c, points), (;)), 0, 0, FRONT)
+        # The places are pixels. Some versions of Makie give this scene the camera of the axes, so the space has to be named.
+        Makie.translate!(plot!(c.axes.blockscene, spots(c, points), (; space=:pixel)), 0, 0, FRONT)
     end
 end
 symbols!(c::Canvas, points; style...) = in_front!((parent, xs, more) -> Makie.scatter!(parent, xs; style..., more..., inspectable=false), c, points)

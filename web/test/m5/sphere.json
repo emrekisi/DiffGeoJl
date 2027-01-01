@@ -1,0 +1,1105 @@
+{
+  "digest": "sha256:0a787d148c61b43a62428d119bf9167dbdf8c0c4c764b50c998c71cd71859559",
+  "environment": {
+    "manifest": "sha256:b9f79ff8d511dc79b9b2eb259a7d40516f7342e6455dd4bd959e7e08145b9b0b",
+    "platform": "Windows x86_64",
+    "precision": "Float64 for samples and numerical solutions, exact otherwise",
+    "revision": "64bab84428e26d94bc17c6f6895a8a9453013d12",
+    "rules": "m0-rules/2",
+    "source": "sha256:70cd48587829851b758b119a351ad55f7902e3933c338aa0614e102b1d7dd41c",
+    "versions": {
+      "DiffGeoJl": "0.1.0-DEV",
+      "DiffGeoJlEngine": "0.1.0-DEV",
+      "JSON": "1.15.0",
+      "M0Trial": "0.0.2",
+      "OrdinaryDiffEqTsit5": "1.12.0",
+      "OrdinaryDiffEqVerner": "1.14.0",
+      "SymbolicUtils": "4.5.1",
+      "Symbolics": "7.0.2",
+      "julia": "1.12.1"
+    }
+  },
+  "figures": [
+    {
+      "caption": [
+        "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u)) with R = 2. u in (0, pi): 3 nodes from 1/200*pi to 199/200*pi. v in (0, 2*pi): 4 nodes from 1/100*pi to 199/100*pi. All 6 cells are drawn."
+      ],
+      "id": "surface",
+      "kind": "space",
+      "record": {
+        "caption": [
+          "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u)) with R = 2. u in (0, pi): 3 nodes from 1/200*pi to 199/200*pi. v in (0, 2*pi): 4 nodes from 1/100*pi to 199/100*pi. All 6 cells are drawn."
+        ],
+        "grids": [
+          {
+            "constants": {"R":"2"},
+            "ends": [["open","open"],["open","open"]],
+            "nodes": [["1/200*pi","1/2*pi","199/200*pi"],["1/100*pi","67/100*pi","133/100*pi","199/100*pi"]],
+            "parameters": ["u","v"],
+            "quantities": [
+              {
+                "bounds": [
+                  [-1.0180828315007426,1.9990131207314632],
+                  [-1.7214840540078873,1.7214840540078873],
+                  [-1.9997532649633212,1.9997532649633212]
+                ],
+                "conditions": [],
+                "constant": "",
+                "convention": "",
+                "formula": "(R*cos(v)*sin(u), R*sin(u)*sin(v), R*cos(u))",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "X",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "X"
+              },
+              {
+                "bounds": [[0.25,0.25]],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "1/4",
+                "convention": "",
+                "formula": "1/R^2",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "K",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "Gaussian curvature"
+              },
+              {
+                "bounds": [[-0.5,-0.5]],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "-1/2",
+                "convention": "N along X_u x X_v, H = trace(S)/2",
+                "formula": "-1/R",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "H",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "mean curvature"
+              },
+              {
+                "bounds": [
+                  [-0.5090414157503713,0.9995065603657316],
+                  [-0.8607420270039436,0.8607420270039436],
+                  [-0.9998766324816606,0.9998766324816606]
+                ],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "",
+                "convention": "N along X_u x X_v",
+                "formula": "(cos(v)*sin(u), sin(u)*sin(v), cos(u))",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "N",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "N"
+              }
+            ],
+            "statement": {
+              "assumptions": ["R > 0"],
+              "components": ["R*sin(u)*cos(v)","R*sin(u)*sin(v)","R*cos(u)"],
+              "constants": ["R"],
+              "domain": [
+                {"lower":"0","lower_open":true,"parameter":"u","upper":"pi","upper_open":true},
+                {"lower":"0","lower_open":true,"parameter":"v","upper":"2*pi","upper_open":true}
+              ],
+              "joint": [],
+              "kind": "surface",
+              "normal": "ordered",
+              "parameters": ["u","v"],
+              "torsion": "DoCarmo2016"
+            }
+          }
+        ],
+        "key": {
+          "links": {"+":"connected","?":"unresolved","x":"excluded"},
+          "status": {
+            "-": "not_reached",
+            "?": "unresolved",
+            "d": "undecided",
+            "e": "at_exit",
+            "n": "not_established",
+            "o": "outside_domain",
+            "r": "numerically_unresolved",
+            "u": "undefined",
+            "v": "valid"
+          }
+        },
+        "legend": [
+          {"color":"#f9ada6","kind":"patch","text":"Gaussian curvature K = 1/4 (constant)"},
+          {
+            "color": "#191919",
+            "kind": "arrow",
+            "text": "unit normal N along X_u x X_v, drawn at 1/2 of the true length"
+          }
+        ],
+        "note": "",
+        "panels": [
+          {
+            "axes": ["x","y","z"],
+            "camera": {"azimuth_degrees":-60.0,"elevation_degrees":25.0,"perspective":0.0},
+            "equal_units": true,
+            "kind": "space",
+            "layers": [
+              {
+                "cells": 6,
+                "cells_without_value": 0,
+                "color": "#dfe6ee",
+                "grid": 1,
+                "kind": "patch",
+                "label": "",
+                "marks": [],
+                "over": "position",
+                "parameter_lines": 7,
+                "scale": {
+                  "colors": ["#f9ada6"],
+                  "constant": "1/4",
+                  "kind": "constant",
+                  "label": "Gaussian curvature K",
+                  "quantity": "K",
+                  "range": [0.25,0.25],
+                  "samples": [0.25,0.25],
+                  "samples_below_and_above": [0,0]
+                }
+              },
+              {
+                "color": "#191919",
+                "drawn_length_exact": "1/2",
+                "drawn_length_per_unit": 0.5,
+                "grid": 1,
+                "kind": "arrows",
+                "label": "",
+                "nodes": [[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3],[1,4],[2,4],[3,4]],
+                "nodes_without_vector": 0,
+                "quantity": "N"
+              }
+            ],
+            "limits": [
+              [-1.4725788658722605,2.698741727410661],
+              [-2.3518303940061913,2.3518303940061913],
+              [-2.6996669077004833,2.6996669077004833]
+            ],
+            "origins": [0.0,0.0,0.0],
+            "title": "",
+            "units": [1.0,1.0,1.0]
+          }
+        ],
+        "schema": "DiffGeoJl.figure.1",
+        "size": [900,680],
+        "title": "Sphere of radius R"
+      },
+      "title": "Surface in space"
+    },
+    {
+      "caption": [
+        "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u)) with R = 2. u in (0, pi): 3 nodes from 1/200*pi to 199/200*pi. v in (0, 2*pi): 4 nodes from 1/100*pi to 199/100*pi. All 6 cells are drawn."
+      ],
+      "id": "domain_K",
+      "kind": "plane",
+      "record": {
+        "caption": [
+          "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u)) with R = 2. u in (0, pi): 3 nodes from 1/200*pi to 199/200*pi. v in (0, 2*pi): 4 nodes from 1/100*pi to 199/100*pi. All 6 cells are drawn."
+        ],
+        "grids": [
+          {
+            "constants": {"R":"2"},
+            "ends": [["open","open"],["open","open"]],
+            "nodes": [["1/200*pi","1/2*pi","199/200*pi"],["1/100*pi","67/100*pi","133/100*pi","199/100*pi"]],
+            "parameters": ["u","v"],
+            "quantities": [
+              {
+                "bounds": [
+                  [-1.0180828315007426,1.9990131207314632],
+                  [-1.7214840540078873,1.7214840540078873],
+                  [-1.9997532649633212,1.9997532649633212]
+                ],
+                "conditions": [],
+                "constant": "",
+                "convention": "",
+                "formula": "(R*cos(v)*sin(u), R*sin(u)*sin(v), R*cos(u))",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "X",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "X"
+              },
+              {
+                "bounds": [[0.25,0.25]],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "1/4",
+                "convention": "",
+                "formula": "1/R^2",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "K",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "Gaussian curvature"
+              },
+              {
+                "bounds": [[-0.5,-0.5]],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "-1/2",
+                "convention": "N along X_u x X_v, H = trace(S)/2",
+                "formula": "-1/R",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "H",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "mean curvature"
+              },
+              {
+                "bounds": [
+                  [-0.5090414157503713,0.9995065603657316],
+                  [-0.8607420270039436,0.8607420270039436],
+                  [-0.9998766324816606,0.9998766324816606]
+                ],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "",
+                "convention": "N along X_u x X_v",
+                "formula": "(cos(v)*sin(u), sin(u)*sin(v), cos(u))",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "N",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "N"
+              }
+            ],
+            "statement": {
+              "assumptions": ["R > 0"],
+              "components": ["R*sin(u)*cos(v)","R*sin(u)*sin(v)","R*cos(u)"],
+              "constants": ["R"],
+              "domain": [
+                {"lower":"0","lower_open":true,"parameter":"u","upper":"pi","upper_open":true},
+                {"lower":"0","lower_open":true,"parameter":"v","upper":"2*pi","upper_open":true}
+              ],
+              "joint": [],
+              "kind": "surface",
+              "normal": "ordered",
+              "parameters": ["u","v"],
+              "torsion": "DoCarmo2016"
+            }
+          }
+        ],
+        "key": {
+          "links": {"+":"connected","?":"unresolved","x":"excluded"},
+          "status": {
+            "-": "not_reached",
+            "?": "unresolved",
+            "d": "undecided",
+            "e": "at_exit",
+            "n": "not_established",
+            "o": "outside_domain",
+            "r": "numerically_unresolved",
+            "u": "undefined",
+            "v": "valid"
+          }
+        },
+        "legend": [{"color":"#f9ada6","kind":"patch","text":"Gaussian curvature K = 1/4 (constant)"}],
+        "note": "",
+        "panels": [
+          {
+            "axes": ["u","v"],
+            "equal_units": true,
+            "kind": "plane",
+            "layers": [
+              {
+                "cells": 6,
+                "cells_without_value": 0,
+                "color": "#dfe6ee",
+                "grid": 1,
+                "kind": "patch",
+                "label": "",
+                "marks": [],
+                "over": "parameters",
+                "parameter_lines": 7,
+                "scale": {
+                  "colors": ["#f9ada6"],
+                  "constant": "1/4",
+                  "kind": "constant",
+                  "label": "Gaussian curvature K",
+                  "quantity": "K",
+                  "range": [0.25,0.25],
+                  "samples": [0.25,0.25],
+                  "samples_below_and_above": [0,0]
+                }
+              }
+            ],
+            "limits": [[-0.23310617489636268,3.3746988284861557],[-0.21739821162841372,6.500583518808]],
+            "origins": [0.0,0.0],
+            "title": "",
+            "units": [1.0,1.0]
+          }
+        ],
+        "schema": "DiffGeoJl.figure.1",
+        "size": [520,440],
+        "title": "Gaussian curvature over the parameter domain"
+      },
+      "title": "Gaussian curvature over the parameter domain"
+    },
+    {
+      "caption": [
+        "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u)) with R = 2. u in (0, pi): 3 nodes from 1/200*pi to 199/200*pi. v in (0, 2*pi): 4 nodes from 1/100*pi to 199/100*pi. All 6 cells are drawn."
+      ],
+      "id": "domain_H",
+      "kind": "plane",
+      "record": {
+        "caption": [
+          "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u)) with R = 2. u in (0, pi): 3 nodes from 1/200*pi to 199/200*pi. v in (0, 2*pi): 4 nodes from 1/100*pi to 199/100*pi. All 6 cells are drawn."
+        ],
+        "grids": [
+          {
+            "constants": {"R":"2"},
+            "ends": [["open","open"],["open","open"]],
+            "nodes": [["1/200*pi","1/2*pi","199/200*pi"],["1/100*pi","67/100*pi","133/100*pi","199/100*pi"]],
+            "parameters": ["u","v"],
+            "quantities": [
+              {
+                "bounds": [
+                  [-1.0180828315007426,1.9990131207314632],
+                  [-1.7214840540078873,1.7214840540078873],
+                  [-1.9997532649633212,1.9997532649633212]
+                ],
+                "conditions": [],
+                "constant": "",
+                "convention": "",
+                "formula": "(R*cos(v)*sin(u), R*sin(u)*sin(v), R*cos(u))",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "X",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "X"
+              },
+              {
+                "bounds": [[0.25,0.25]],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "1/4",
+                "convention": "",
+                "formula": "1/R^2",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "K",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "Gaussian curvature"
+              },
+              {
+                "bounds": [[-0.5,-0.5]],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "-1/2",
+                "convention": "N along X_u x X_v, H = trace(S)/2",
+                "formula": "-1/R",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "H",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "mean curvature"
+              },
+              {
+                "bounds": [
+                  [-0.5090414157503713,0.9995065603657316],
+                  [-0.8607420270039436,0.8607420270039436],
+                  [-0.9998766324816606,0.9998766324816606]
+                ],
+                "conditions": ["R*sin(u) != 0 [proved, operation]"],
+                "constant": "",
+                "convention": "N along X_u x X_v",
+                "formula": "(cos(v)*sin(u), sin(u)*sin(v), cos(u))",
+                "link_reasons": [],
+                "links": ["+++","+++"],
+                "name": "N",
+                "status": ["vvvv","vvvv","vvvv"],
+                "status_reasons": [],
+                "title": "N"
+              }
+            ],
+            "statement": {
+              "assumptions": ["R > 0"],
+              "components": ["R*sin(u)*cos(v)","R*sin(u)*sin(v)","R*cos(u)"],
+              "constants": ["R"],
+              "domain": [
+                {"lower":"0","lower_open":true,"parameter":"u","upper":"pi","upper_open":true},
+                {"lower":"0","lower_open":true,"parameter":"v","upper":"2*pi","upper_open":true}
+              ],
+              "joint": [],
+              "kind": "surface",
+              "normal": "ordered",
+              "parameters": ["u","v"],
+              "torsion": "DoCarmo2016"
+            }
+          }
+        ],
+        "key": {
+          "links": {"+":"connected","?":"unresolved","x":"excluded"},
+          "status": {
+            "-": "not_reached",
+            "?": "unresolved",
+            "d": "undecided",
+            "e": "at_exit",
+            "n": "not_established",
+            "o": "outside_domain",
+            "r": "numerically_unresolved",
+            "u": "undefined",
+            "v": "valid"
+          }
+        },
+        "legend": [{"color":"#9dc8f7","kind":"patch","text":"mean curvature H = -1/2 (constant), N along X_u x X_v"}],
+        "note": "",
+        "panels": [
+          {
+            "axes": ["u","v"],
+            "equal_units": true,
+            "kind": "plane",
+            "layers": [
+              {
+                "cells": 6,
+                "cells_without_value": 0,
+                "color": "#dfe6ee",
+                "grid": 1,
+                "kind": "patch",
+                "label": "",
+                "marks": [],
+                "over": "parameters",
+                "parameter_lines": 7,
+                "scale": {
+                  "colors": ["#9dc8f7"],
+                  "constant": "-1/2",
+                  "kind": "constant",
+                  "label": "mean curvature H, N along X_u x X_v",
+                  "quantity": "H",
+                  "range": [-0.5,-0.5],
+                  "samples": [-0.5,-0.5],
+                  "samples_below_and_above": [0,0]
+                }
+              }
+            ],
+            "limits": [[-0.23310617489636268,3.3746988284861557],[-0.21739821162841372,6.500583518808]],
+            "origins": [0.0,0.0],
+            "title": "",
+            "units": [1.0,1.0]
+          }
+        ],
+        "schema": "DiffGeoJl.figure.1",
+        "size": [520,440],
+        "title": "Mean curvature over the parameter domain"
+      },
+      "title": "Mean curvature over the parameter domain"
+    }
+  ],
+  "interpretation": {
+    "components": [
+      {"entered":"R*sin(u)*cos(v)","latex":"R \\sin u \\cos v","name":"x","text":"R*sin(u)*cos(v)"},
+      {"entered":"R*sin(u)*sin(v)","latex":"R \\sin u \\sin v","name":"y","text":"R*sin(u)*sin(v)"},
+      {"entered":"R*cos(u)","latex":"R \\cos u","name":"z","text":"R*cos(u)"}
+    ],
+    "constants": [{"latex":"R","name":"R","text":"R","value":"2"}],
+    "conventions": [
+      "Unit N along X_u x X_v. It says nothing about an inner or outer side.",
+      "Shape operator S = -dN, second fundamental form h(v, w) = <S v, w>, mean curvature H = trace(S)/2."
+    ],
+    "domain": [
+      {"latex":"0<u<\\pi","name":"u","text":"u in (0, pi)"},
+      {"latex":"0<v<2 \\pi","name":"v","text":"v in (0, 2*pi)"}
+    ],
+    "figure": [],
+    "hypotheses": [{"kind":"constants","latex":"R>0","text":"R > 0"}],
+    "inferred": [],
+    "notes": [
+      "Formulas keep the constants as symbols. The values R = 2 are used in figures, tables and numerical solutions only.",
+      "Lengths and curvatures have no units."
+    ],
+    "parameters": ["u","v"],
+    "statement": [
+      {
+        "latex": "X(u,v)=(R \\sin u \\cos v,R \\sin u \\sin v,R \\cos u)",
+        "text": "X(u, v) = (R*sin(u)*cos(v), R*sin(u)*sin(v), R*cos(u))"
+      }
+    ]
+  },
+  "outcome": {"status":"finished"},
+  "request": {
+    "assumptions": ["R > 0"],
+    "components": ["R*sin(u)*cos(v)","R*sin(u)*sin(v)","R*cos(u)"],
+    "constants": ["R"],
+    "domain": [
+      {"lower":"0","lower_open":true,"parameter":"u","upper":"pi","upper_open":true},
+      {"lower":"0","lower_open":true,"parameter":"v","upper":"2*pi","upper_open":true}
+    ],
+    "figure": {"nodes":[3,4],"range":[null,null]},
+    "geodesic": null,
+    "joint": [],
+    "kind": "surface",
+    "normal": "ordered",
+    "parameters": ["u","v"],
+    "points": [["pi/2","pi"],["0","pi"]],
+    "quantities": ["metric","unit_normal","gaussian_curvature","mean_curvature","principal_curvatures","christoffel"],
+    "schema": "DiffGeoJl.request.1",
+    "title": "Sphere of radius R",
+    "values": {"R":"2"}
+  },
+  "results": {
+    "points": [
+      {
+        "at": [
+          {"latex":"\\frac{\\pi}{2}","name":"u","number":1.5707963267948966,"text":"pi/2"},
+          {"latex":"\\pi","name":"v","number":3.141592653589793,"text":"pi"}
+        ],
+        "label": "P1",
+        "rank": {
+          "determinant": "R^4",
+          "exact": "rank_two",
+          "line": {"latex":"\\det g=R^{4}","text":"det g = R^4"},
+          "membership": "inside",
+          "numeric": "resolved_rank_two",
+          "reason": "",
+          "sine": 1.0,
+          "special": "rank_two",
+          "tolerance": 3.797643038629971e-15
+        },
+        "status": "valid",
+        "values": [
+          {
+            "id": "position",
+            "latex": "(-R,0,0)",
+            "numbers": [-2.0,0.0,0.0],
+            "reason": "",
+            "special": "(-2, 0, 0)",
+            "status": "valid",
+            "text": "(-R, 0, 0)",
+            "title": "Position"
+          },
+          {
+            "id": "metric",
+            "latex": "\\left(\\begin{array}{cc}R^{2} & 0 \\\\ 0 & R^{2}\\end{array}\\right)",
+            "numbers": [4.0,0.0,0.0,4.0],
+            "reason": "",
+            "special": "[4, 0; 0, 4]",
+            "status": "valid",
+            "text": "[R^2, 0; 0, R^2]",
+            "title": "First fundamental form"
+          },
+          {
+            "id": "unit_normal",
+            "latex": "(-1,0,0)",
+            "numbers": [-1.0,0.0,0.0],
+            "reason": "",
+            "status": "valid",
+            "text": "(-1, 0, 0)",
+            "title": "Unit normal"
+          },
+          {
+            "id": "gaussian_curvature",
+            "latex": "\\frac{1}{R^{2}}",
+            "numbers": [0.25],
+            "reason": "",
+            "special": "1/4",
+            "status": "valid",
+            "text": "1/R^2",
+            "title": "Gaussian curvature"
+          },
+          {
+            "id": "mean_curvature",
+            "latex": "-\\frac{1}{R}",
+            "numbers": [-0.5],
+            "reason": "",
+            "special": "-1/2",
+            "status": "valid",
+            "text": "-1/R",
+            "title": "Mean curvature"
+          },
+          {
+            "eigenspaces": [{"basis":["(1, 0)","(0, 1)"],"dimension":2}],
+            "id": "principal_curvatures",
+            "latex": "k_{1}=k_{2}=-\\frac{1}{R}",
+            "multiplicity": "repeated",
+            "numbers": [-0.5,-0.5],
+            "reason": "",
+            "special": "k1 = -1/2, k2 = -1/2",
+            "status": "valid",
+            "text": "k1 = k2 = -1/R",
+            "title": "Principal curvatures"
+          },
+          {
+            "id": "christoffel",
+            "numbers": [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],
+            "reason": "",
+            "status": "valid",
+            "text": "all are zero",
+            "title": "Christoffel symbols"
+          }
+        ]
+      },
+      {
+        "at": [
+          {"latex":"0","name":"u","number":0.0,"text":"0"},
+          {"latex":"\\pi","name":"v","number":3.141592653589793,"text":"pi"}
+        ],
+        "label": "P2",
+        "rank": {
+          "determinant": "0",
+          "exact": "rank_deficient",
+          "line": {"latex":"\\det g=0","text":"det g = 0"},
+          "membership": "outside",
+          "numeric": "unresolved",
+          "reason": "",
+          "sine": "NaN",
+          "special": "rank_deficient",
+          "tolerance": "Inf"
+        },
+        "status": "outside_domain",
+        "values": [
+          {"id":"position","reason":"","status":"outside_domain","title":"Position"},
+          {"id":"metric","reason":"","status":"outside_domain","title":"First fundamental form"},
+          {"id":"unit_normal","reason":"","status":"outside_domain","title":"Unit normal"},
+          {"id":"gaussian_curvature","reason":"","status":"outside_domain","title":"Gaussian curvature"},
+          {"id":"mean_curvature","reason":"","status":"outside_domain","title":"Mean curvature"},
+          {"id":"principal_curvatures","reason":"","status":"outside_domain","title":"Principal curvatures"},
+          {"id":"christoffel","reason":"","status":"outside_domain","title":"Christoffel symbols"}
+        ]
+      }
+    ],
+    "quantities": [
+      {
+        "conditions": [],
+        "convention": "",
+        "entries": [
+          {"name":"g[1,1]","value":"R^2"},
+          {"name":"g[1,2]","value":"0"},
+          {"name":"g[2,1]","value":"0"},
+          {"name":"g[2,2]","value":"R^2*sin(u)^2"}
+        ],
+        "id": "metric",
+        "lines": [
+          {
+            "latex": "g=\\left(\\begin{array}{cc}R^{2} & 0 \\\\ 0 & R^{2} \\sin^{2}u\\end{array}\\right)",
+            "text": "g = [R^2, 0; 0, R^2*sin(u)^2]"
+          }
+        ],
+        "reason": "",
+        "rules": [],
+        "status": "valid_on_domain",
+        "title": "First fundamental form"
+      },
+      {
+        "conditions": [
+          {
+            "constant": false,
+            "detail": "rank two, X_u and X_v independent",
+            "everywhere": false,
+            "latex": "R \\sin u\\ne 0",
+            "necessary": true,
+            "origin": "operation",
+            "rules": ["S2 assumption R > 0","S7 sin(u) keeps one sign for u in (0, pi)"],
+            "status": "proved",
+            "text": "R*sin(u) != 0",
+            "witness": [],
+            "written": "R^2*cos(v)*sin(u)^2*(R^2*cos(v)*sin(u)^2) + R^2*sin(u)^2*sin(v)*(R^2*sin(u)^2*sin(v)) + R^2*cos(u)*sin(u)*(R^2*cos(u)*sin(u)) != 0"
+          }
+        ],
+        "convention": "N along X_u x X_v",
+        "entries": [
+          {"name":"N[1]","value":"cos(v)*sin(u)"},
+          {"name":"N[2]","value":"sin(u)*sin(v)"},
+          {"name":"N[3]","value":"cos(u)"}
+        ],
+        "id": "unit_normal",
+        "lines": [
+          {
+            "latex": "N=(\\cos v \\sin u,\\sin u \\sin v,\\cos u)",
+            "text": "N = (cos(v)*sin(u), sin(u)*sin(v), cos(u))"
+          }
+        ],
+        "reason": "",
+        "rules": ["S7 sin(u) keeps one sign for u in (0, pi)"],
+        "status": "valid_on_domain",
+        "title": "Unit normal"
+      },
+      {
+        "conditions": [
+          {
+            "constant": false,
+            "detail": "rank two, X_u and X_v independent",
+            "everywhere": false,
+            "latex": "R \\sin u\\ne 0",
+            "necessary": true,
+            "origin": "operation",
+            "rules": ["S2 assumption R > 0","S7 sin(u) keeps one sign for u in (0, pi)"],
+            "status": "proved",
+            "text": "R*sin(u) != 0",
+            "witness": [],
+            "written": "R^2*cos(v)*sin(u)^2*(R^2*cos(v)*sin(u)^2) + R^2*sin(u)^2*sin(v)*(R^2*sin(u)^2*sin(v)) + R^2*cos(u)*sin(u)*(R^2*cos(u)*sin(u)) != 0"
+          }
+        ],
+        "convention": "",
+        "entries": [{"name":"K","value":"1/R^2"}],
+        "id": "gaussian_curvature",
+        "lines": [{"latex":"K=\\frac{1}{R^{2}}","text":"K = 1/R^2"}],
+        "reason": "",
+        "rules": [],
+        "status": "valid_on_domain",
+        "title": "Gaussian curvature"
+      },
+      {
+        "conditions": [
+          {
+            "constant": false,
+            "detail": "rank two, X_u and X_v independent",
+            "everywhere": false,
+            "latex": "R \\sin u\\ne 0",
+            "necessary": true,
+            "origin": "operation",
+            "rules": ["S2 assumption R > 0","S7 sin(u) keeps one sign for u in (0, pi)"],
+            "status": "proved",
+            "text": "R*sin(u) != 0",
+            "witness": [],
+            "written": "R^2*cos(v)*sin(u)^2*(R^2*cos(v)*sin(u)^2) + R^2*sin(u)^2*sin(v)*(R^2*sin(u)^2*sin(v)) + R^2*cos(u)*sin(u)*(R^2*cos(u)*sin(u)) != 0"
+          }
+        ],
+        "convention": "N along X_u x X_v, H = trace(S)/2",
+        "entries": [{"name":"H","value":"-1/R"}],
+        "id": "mean_curvature",
+        "lines": [{"latex":"H=-\\frac{1}{R}","text":"H = -1/R"}],
+        "reason": "",
+        "rules": ["S7 sin(u) keeps one sign for u in (0, pi)"],
+        "status": "valid_on_domain",
+        "title": "Mean curvature"
+      },
+      {
+        "conditions": [
+          {
+            "constant": false,
+            "detail": "rank two, X_u and X_v independent",
+            "everywhere": false,
+            "latex": "R \\sin u\\ne 0",
+            "necessary": true,
+            "origin": "operation",
+            "rules": ["S2 assumption R > 0","S7 sin(u) keeps one sign for u in (0, pi)"],
+            "status": "proved",
+            "text": "R*sin(u) != 0",
+            "witness": [],
+            "written": "R^2*cos(v)*sin(u)^2*(R^2*cos(v)*sin(u)^2) + R^2*sin(u)^2*sin(v)*(R^2*sin(u)^2*sin(v)) + R^2*cos(u)*sin(u)*(R^2*cos(u)*sin(u)) != 0"
+          }
+        ],
+        "convention": "N along X_u x X_v, S = -dN acts on columns, k1 >= k2",
+        "direction_conditions": [],
+        "eigenspaces": [2],
+        "entries": [{"name":"k1","value":"-1/R"},{"name":"k2","value":"-1/R"},{"name":"H^2 - K","value":"0"}],
+        "id": "principal_curvatures",
+        "lines": [
+          {"latex":"k_{1}=k_{2}=-\\frac{1}{R}","text":"k1 = k2 = -1/R"},
+          {"text":"The eigenspace is the whole tangent plane. Every tangent direction is principal."}
+        ],
+        "multiplicity": "repeated",
+        "reason": "",
+        "rules": ["S7 sin(u) keeps one sign for u in (0, pi)"],
+        "status": "valid_on_domain",
+        "title": "Principal curvatures"
+      },
+      {
+        "conditions": [
+          {
+            "constant": false,
+            "detail": "rank two, X_u and X_v independent",
+            "everywhere": false,
+            "latex": "R \\sin u\\ne 0",
+            "necessary": true,
+            "origin": "operation",
+            "rules": ["S2 assumption R > 0","S7 sin(u) keeps one sign for u in (0, pi)"],
+            "status": "proved",
+            "text": "R*sin(u) != 0",
+            "witness": [],
+            "written": "R^2*cos(v)*sin(u)^2*(R^2*cos(v)*sin(u)^2) + R^2*sin(u)^2*sin(v)*(R^2*sin(u)^2*sin(v)) + R^2*cos(u)*sin(u)*(R^2*cos(u)*sin(u)) != 0"
+          }
+        ],
+        "convention": "",
+        "entries": [
+          {"name":"Gamma^1_11","value":"0"},
+          {"name":"Gamma^1_12","value":"0"},
+          {"name":"Gamma^1_21","value":"0"},
+          {"name":"Gamma^1_22","value":"-cos(u)*sin(u)"},
+          {"name":"Gamma^2_11","value":"0"},
+          {"name":"Gamma^2_12","value":"cos(u)/sin(u)"},
+          {"name":"Gamma^2_21","value":"cos(u)/sin(u)"},
+          {"name":"Gamma^2_22","value":"0"}
+        ],
+        "id": "christoffel",
+        "lines": [
+          {"latex":"\\Gamma_{vv}^{u}=-\\cos u \\sin u","text":"Gamma^1_22 = -cos(u)*sin(u)"},
+          {
+            "latex": "\\Gamma_{uv}^{v}=\\Gamma_{vu}^{v}=\\frac{\\cos u}{\\sin u}",
+            "text": "Gamma^2_12 = Gamma^2_21 = cos(u)/sin(u)"
+          },
+          {"text":"The other symbols are zero."}
+        ],
+        "reason": "",
+        "rules": [],
+        "status": "valid_on_domain",
+        "title": "Christoffel symbols"
+      }
+    ]
+  },
+  "schema": "DiffGeoJl.record.1",
+  "tables": [
+    {
+      "columns": [
+        {"id":"u","kind":"exact","title":"u"},
+        {"id":"v","kind":"exact","title":"v"},
+        {"id":"u_float64","kind":"number","title":"u"},
+        {"id":"v_float64","kind":"number","title":"v"},
+        {"id":"position_x","kind":"number","title":"x"},
+        {"id":"position_y","kind":"number","title":"y"},
+        {"id":"position_z","kind":"number","title":"z"},
+        {"id":"position_status","kind":"status","title":"position_status"},
+        {"id":"K","kind":"number","title":"K"},
+        {"id":"K_status","kind":"status","title":"K_status"},
+        {"id":"H","kind":"number","title":"H"},
+        {"id":"H_status","kind":"status","title":"H_status"},
+        {"id":"N_x","kind":"number","title":"N_x"},
+        {"id":"N_y","kind":"number","title":"N_y"},
+        {"id":"N_z","kind":"number","title":"N_z"},
+        {"id":"N_status","kind":"status","title":"N_status"},
+        {"id":"reason","kind":"text","title":"reason"}
+      ],
+      "id": "samples",
+      "rows": [
+        [
+          "1/200*pi",
+          "1/100*pi",
+          0.015707963267948967,
+          0.031415926535897934,
+          0.031399133397821986,
+          0.000986757519690626,
+          1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          0.015699566698910993,
+          0.000493378759845313,
+          0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/2*pi",
+          "1/100*pi",
+          1.5707963267948966,
+          0.031415926535897934,
+          1.9990131207314632,
+          0.06282151815625658,
+          0.0,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          0.9995065603657316,
+          0.03141075907812829,
+          0.0,
+          "valid",
+          ""
+        ],
+        [
+          "199/200*pi",
+          "1/100*pi",
+          3.1258846903218442,
+          0.031415926535897934,
+          0.031399133397821986,
+          0.000986757519690626,
+          -1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          0.015699566698910993,
+          0.000493378759845313,
+          -0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/200*pi",
+          "67/100*pi",
+          0.015707963267948967,
+          2.1048670779051615,
+          -0.015991350084099028,
+          0.027039896283541327,
+          1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          -0.007995675042049514,
+          0.013519948141770663,
+          0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/2*pi",
+          "67/100*pi",
+          1.5707963267948966,
+          2.1048670779051615,
+          -1.0180828315007426,
+          1.7214840540078873,
+          0.0,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          -0.5090414157503713,
+          0.8607420270039436,
+          0.0,
+          "valid",
+          ""
+        ],
+        [
+          "199/200*pi",
+          "67/100*pi",
+          3.1258846903218442,
+          2.1048670779051615,
+          -0.015991350084099028,
+          0.027039896283541327,
+          -1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          -0.007995675042049514,
+          0.013519948141770663,
+          -0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/200*pi",
+          "133/100*pi",
+          0.015707963267948967,
+          4.178318229274425,
+          -0.015991350084099028,
+          -0.027039896283541327,
+          1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          -0.007995675042049514,
+          -0.013519948141770663,
+          0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/2*pi",
+          "133/100*pi",
+          1.5707963267948966,
+          4.178318229274425,
+          -1.0180828315007426,
+          -1.7214840540078873,
+          0.0,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          -0.5090414157503713,
+          -0.8607420270039436,
+          0.0,
+          "valid",
+          ""
+        ],
+        [
+          "199/200*pi",
+          "133/100*pi",
+          3.1258846903218442,
+          4.178318229274425,
+          -0.015991350084099028,
+          -0.027039896283541327,
+          -1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          -0.007995675042049514,
+          -0.013519948141770663,
+          -0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/200*pi",
+          "199/100*pi",
+          0.015707963267948967,
+          6.2517693806436885,
+          0.031399133397821986,
+          -0.000986757519690626,
+          1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          0.015699566698910993,
+          -0.000493378759845313,
+          0.9998766324816606,
+          "valid",
+          ""
+        ],
+        [
+          "1/2*pi",
+          "199/100*pi",
+          1.5707963267948966,
+          6.2517693806436885,
+          1.9990131207314632,
+          -0.06282151815625658,
+          0.0,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          0.9995065603657316,
+          -0.03141075907812829,
+          0.0,
+          "valid",
+          ""
+        ],
+        [
+          "199/200*pi",
+          "199/100*pi",
+          3.1258846903218442,
+          6.2517693806436885,
+          0.031399133397821986,
+          -0.000986757519690626,
+          -1.9997532649633212,
+          "valid",
+          0.25,
+          "valid",
+          -0.5,
+          "valid",
+          0.015699566698910993,
+          -0.000493378759845313,
+          -0.9998766324816606,
+          "valid",
+          ""
+        ]
+      ],
+      "title": "Samples of the patch"
+    }
+  ]
+}

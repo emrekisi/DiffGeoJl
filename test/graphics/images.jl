@@ -56,6 +56,8 @@ end
     for azimuth in (0, 70, 86), a_ in with_and_without_surface(view_(azimuth, tube, point)); @test all(abs.(amounts(a_) .- usual) .< usual ./ 4); end
     for azimuth in (100, 180, -100); @test amounts(inside(view_(azimuth, tube, point))) == (0, 0); end
     @test all(>(100), amounts(inside(view_(180, point))))                                   # without the tube nothing hides them
+    # Their places are pixels. Some versions of Makie give the scene that holds them the camera of the axes.
+    front = filter(x -> Makie.translation(x)[][3] > 9000, axes3(draw_figure(view_(0, tube, point))).blockscene.plots); @test length(front) == 2 && all(x -> x.space[] === :pixel, front)
     # Nothing crosses a dot. From above, two lines of the grid meet behind this one.
     solid(f) = (a_ = strong(1).(inside(f)); count(a_) > 100 && all(r -> all(==(1), diff(findall(r))), [eachrow(a_); eachcol(a_)])); @test solid(space_figure(point; camera=(-90, 90), size=(400, 400)))
     # It covers the tail of an arrow that starts there, at every height of the box.
