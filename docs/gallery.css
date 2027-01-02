@@ -1,0 +1,29 @@
+.wordmark, .commands a, .btn { color:inherit; text-decoration:none }
+.commands { margin-left:auto; align-items:center; gap:24px; font-size:15px }
+.commands a:hover { color:var(--blue); text-decoration:underline }
+.commands .btn.main { padding:0 16px }
+.about, .observation { font-size:15px; color:var(--muted); line-height:1.45 }
+.observation { max-width:80ch; margin-top:10px }
+.about { padding:0 8px 15px; border-bottom:1px solid var(--line) }
+#edit-local, .replay-link { color:var(--blue); text-decoration:underline; text-underline-offset:3px }
+#topics { padding-bottom:26px }
+#topics h2 { margin:19px 8px 6px; font:600 12px/1.4 Plex,sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted) }
+#topics a { display:block; padding:6px 10px; font-size:15px; line-height:1.32; color:var(--ink); text-decoration:none; border-radius:6px }
+#topics a:hover { background:#edf0f4 }
+#topics a[aria-current] { color:#1645bc; font-weight:500; background:#e5ecff; box-shadow:inset 3px 0 var(--blue) }
+#local h2 { margin:5px 42px 12px 0 }
+#loading { padding:18px 0; color:var(--muted) }
+@media(min-width:901px) {
+  main { grid-template-columns:clamp(250px,23vw,330px) minmax(0,1fr) }
+  .chooser { display:none }
+}
+@media(max-width:900px) {
+  #topics { display:none }
+  .about { border:0; padding:0 0 10px }
+  .chooser select { width:100% }
+}
+@media(max-width:620px) {
+  .commands { gap:18px }
+  .commands .btn.main { padding:0 8px }
+  .top h1 { font-size:17px }
+}

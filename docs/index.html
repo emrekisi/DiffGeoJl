@@ -4,134 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DiffGeoJl — Differential geometry in Julia</title>
-  <meta name="description" content="Rotate a sphere, compare torsion signs and inspect exact Julia results for parametrized curves and surfaces. Download the figure, data or Julia input.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/samples.js"></script>
-  <script defer src="assets/drawing.js"></script>
-  <script defer src="assets/explorer.js"></script>
+  <link rel="stylesheet" href="calculator/app.css">
+  <meta name="description" content="Explore curves, surfaces, geodesics and differential equations in 17 worked Julia examples. Rotate the figures and download formulas and data.">
+  <link rel="stylesheet" href="gallery.css">
+  <script type="module" src="gallery.js"></script>
 </head>
-<body id="explorer">
+<body>
   <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
       <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.8 6"/></symbol>
       <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
       <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></symbol>
-      <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 12 7-12 7z" fill="currentColor"/></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
       <symbol id="drag" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></symbol>
-      <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
-      <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="edit-icon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
     </defs>
   </svg>
-  <a class="skip" href="#examples">Skip to examples</a>
+  <a class="skip" href="#results">Skip to the results</a>
   <header>
     <div class="wrap top">
-      <a class="wordmark" href="#explorer"><img alt="" src="assets/mark.svg" width="37" height="37">DiffGeoJl</a>
-      <nav aria-label="Main">
-        <a href="#explorer" aria-current="location">Explorer</a>
-        <a href="#julia">Julia guide</a>
-        <a href="#references">References</a>
+      <a class="wordmark" href="./"><img alt="" src="assets/mark.svg" width="34" height="34">DiffGeoJl</a>
+      <h1>Worked examples</h1>
+      <nav class="commands" aria-label="Main">
+        <a href="explorer.html">Explorer</a>
+        <a href="https://github.com/emrekisi/DiffGeoJl">GitHub</a>
+        <button class="btn main" id="launch" type="button" aria-haspopup="dialog">
+          <svg class="i" aria-hidden="true"><use href="#edit-icon"/></svg>Run locally
+        </button>
       </nav>
-      <a class="github" href="https://github.com/emrekisi/DiffGeoJl">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.32 3.2 1.18a11.05 11.05 0 0 1 5.81 0c2.22-1.5 3.19-1.18 3.19-1.18.64 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-        GitHub <svg class="i" aria-hidden="true"><use href="#external"/></svg>
-      </a>
     </div>
   </header>
   <main class="wrap">
-    <section class="lab" aria-labelledby="title">
-      <div class="intro">
-        <div class="eyebrow"><span class="rule"></span>Interactive explorer</div>
-        <h1 id="title">Differential geometry<br><em>in Julia</em></h1>
-        <p>Explore curves and surfaces through exact formulas and interactive 3D figures.</p>
+    <aside id="problem">
+      <p class="about">Explore saved Julia calculations. To change a formula, <button id="edit-local" type="button">run the calculator locally</button>.</p>
+      <nav id="topics" aria-label="Worked examples"></nav>
+      <div class="chooser">
+        <label for="example">Choose an example</label>
+        <select id="example"></select>
       </div>
-      <noscript>Enable JavaScript to explore the saved results. You can also <a href="#julia">run the examples locally</a>.</noscript>
-      <div id="examples" role="group" aria-label="Select an example">
-        <button data-example="sphere" aria-pressed="true">
-          <svg class="i shape" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="4" ry="10"/></svg>Sphere
-        </button>
-        <button data-example="helix" aria-pressed="false">
-          <svg class="i shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3c11-5 21 5 7 6S3 2 14 7 18 17 8 16 5 8 15 15 14 22 7 21"/></svg>Helix
-        </button>
-        <button data-example="circle" aria-pressed="false">
-          <svg class="i shape" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="20" cy="7" r="2" fill="currentColor"/></svg>Circle
-        </button>
-        <button data-example="line" aria-pressed="false">
-          <svg class="i shape" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 7-5.5m4-3L21 5"/><circle cx="12" cy="12" r="2.5"/></svg>Line
-        </button>
-      </div>
-      <figure id="plate">
-        <div class="plate-head">
-          <figcaption><span id="fig-index">Fig. 01</span><span id="fig-name">Sphere</span></figcaption>
-          <div class="tools">
-            <button id="reset-view" class="tool" aria-label="Reset view" title="Reset view"><svg class="i" aria-hidden="true"><use href="#reset"/></svg></button>
-            <button id="expand-view" class="tool" aria-label="Expand figure" title="Expand figure"><svg class="i" aria-hidden="true"><use href="#expand"/></svg></button>
-          </div>
-        </div>
-        <div id="drawing" tabindex="0" role="group" aria-label="Rotate the figure by dragging or with the arrow keys. Press Home to reset the view."></div>
-        <div class="drag-hint"><svg class="i" aria-hidden="true"><use href="#drag"/></svg>Drag to rotate</div>
-        <div class="transport">
-          <button class="tool" id="animate" aria-label="Play samples" title="Play samples"><svg class="i" aria-hidden="true"><use href="#play"/></svg></button>
-          <div class="slider">
-            <label for="position" id="parameter">Colatitude <i>u</i></label>
-            <output id="angle" for="position"></output>
-            <input type="range" id="position" min="0" max="36" value="12" step="1">
-          </div>
-        </div>
-      </figure>
-      <div class="results">
-        <div class="relation"><div id="equation"></div><div id="constants"></div></div>
-        <div class="measurement" aria-live="polite" aria-atomic="true">
-          <div id="metrics"></div>
-          <div id="status"></div>
-        </div>
-        <div class="actions">
-          <div class="export">
-            <button id="download" class="btn" aria-expanded="false" aria-controls="formats"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Download<svg class="i chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-            <div id="formats" hidden>
-              <button id="save-svg">Current figure <span>SVG</span></button>
-              <button id="save-csv">Sample data <span>CSV</span></button>
-              <a id="request" download href="requests/sphere.toml">Julia input <span>TOML</span></a>
-            </div>
-          </div>
-          <a class="btn secondary" href="#julia"><svg class="i" aria-hidden="true"><use href="#terminal"/></svg>Run in Julia</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="julia" class="section">
-      <div>
-        <div class="eyebrow"><span class="rule"></span>Julia guide</div>
-        <h2>Reproduce the result</h2>
-        <p>The explorer displays samples computed with M0Trial 0.0.2. Rotation changes the view. For a new symbolic calculation, edit a local copy of the input and run Julia.</p>
-        <p>Install <a href="https://julialang.org/downloads/">Julia 1.12</a>, download and extract the <a href="https://github.com/emrekisi/DiffGeoJl/archive/refs/heads/main.zip">project ZIP</a>, then run these commands from its root directory. Use trusted inputs only.</p>
-        <a class="text-link" href="https://github.com/emrekisi/DiffGeoJl/tree/main/m0#limitations">Prototype scope and limitations <svg class="i" aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
-      <div class="codeblock">
-        <div class="code-head"><span id="case-name">sphere.toml</span><button id="copy"><svg class="i" aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy commands</span></button></div>
-        <pre tabindex="0"><code id="commands">julia --startup-file=no --project=m0 -e "using Pkg; Pkg.instantiate()"
-julia --startup-file=no --project=m0 m0/scripts/archive.jl run docs/requests/sphere.toml sphere.archive.toml
-julia --startup-file=no --project=m0 m0/scripts/archive.jl replay sphere.archive.toml</code></pre>
-        <div class="code-foot">Tested with Julia 1.12.1 and Symbolics.jl 7.0.2</div>
-      </div>
-    </section>
-    <section class="section" id="references">
-      <div>
-        <div class="eyebrow"><span class="rule"></span>References</div>
-        <h2>Mathematical sources</h2>
-        <p>Manfredo P. do Carmo, <cite>Differential Geometry of Curves and Surfaces</cite>. Revised and updated second edition. Dover Publications, 2016. ISBN 978-0-486-80699-0.</p>
-      </div>
-      <div>
-        <details open><summary>Sphere and local coordinates</summary><p>Rank and regularity, §§2-2 and 2-3, pp. 54–56 and 80. Area density, pp. 89–90. Metric, §2-5, pp. 95–97. Gaussian curvature, §3-2, pp. 143 and 148.</p>
-        <p>In polar coordinates, the determinant of the metric is 16 sin² <i>u</i>. It vanishes at both poles. At either pole, the graph <i>z</i> = ±√(4 − <i>x</i>² − <i>y</i>²) gives a regular chart with <i>K</i> = 1/4. Choose the sign of the hemisphere.</p></details>
-        <details><summary>Curvature and torsion</summary><p>Frenet formulas, §1-5, pp. 17–19. The arbitrary-parameter formulas appear as Exercise 12(b–c), pp. 26–27. The helix uses <i>B</i> = <i>T</i> × <i>N</i>. Switching the sign in the binormal derivative changes the sign of torsion.</p></details>
-        <details><summary>Domains and singularities</summary><p>The examples are project calculations. In the line example, <i>t</i>/<i>t</i> equals one only where <i>t</i> is nonzero. Its missing point remains excluded. On each regular segment, curvature is zero and Frenet torsion is undefined.</p></details>
-      </div>
-    </section>
+    </aside>
+    <div class="outcome">
+      <noscript>This viewer needs JavaScript. Read the <a href="https://github.com/emrekisi/DiffGeoJl/tree/main/tutorials">Julia tutorials</a> to work through the examples.</noscript>
+      <p id="loading" role="status">Loading the example…</p>
+      <div id="results" tabindex="-1"></div>
+    </div>
   </main>
-  <footer class="wrap"><span>DiffGeoJl · M0 research prototype</span><a href="https://github.com/emrekisi/DiffGeoJl/issues/new">Suggest an example <svg class="i" aria-hidden="true"><use href="#external"/></svg></a></footer>
+  <dialog id="local" aria-labelledby="local-heading">
+    <form method="dialog"><button class="tool" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="local-heading">Run the calculator</h2>
+    <p>GitHub Pages shows saved results. The calculator uses Julia on your computer to evaluate your own formulas.</p>
+    <h3>Already running on this computer?</h3>
+    <a id="open-local" class="btn main" href="http://127.0.0.1:8722/" target="_blank" rel="noopener noreferrer">Open this example locally</a>
+    <h3>First time here?</h3>
+    <p>Install Julia 1.12 and Git. In a terminal, clone the repository and install its dependencies. The first run can take several minutes.</p>
+    <div class="command"><pre tabindex="0">git clone https://github.com/emrekisi/DiffGeoJl.git
+cd DiffGeoJl
+julia --startup-file=no --project=web -e "using Pkg; Pkg.instantiate()"</pre></div>
+    <p>Start the calculator from the repository folder. Leave the terminal open while you work.</p>
+    <div class="command"><pre tabindex="0">julia --startup-file=no --project=web web/serve.jl</pre></div>
+    <p>Once the server is ready, open this example using the button above. See the <a href="https://github.com/emrekisi/DiffGeoJl/blob/main/M5.md">calculator guide</a> for notation and limitations.</p>
+  </dialog>
 </body>
 </html>

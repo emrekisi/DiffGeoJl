@@ -10,7 +10,7 @@ DiffGeoJl 0.1.0-DEV is a local release candidate (milestone M6). It can be insta
 | Numerical solutions and drawing | The same | On request, with [optional packages](INSTALL.md#optional-packages) |
 | Calculator in the browser | [Guide](M5.md), [local service](DEPLOY.md) | For one computer. It is not made for a network. |
 | Prototype M0 | [Its page](m0/README.md) | Contained as the module `DiffGeoJl.M0Trial`, and a package of its own in `m0`. Its file format is kept for the explorer. |
-| Interactive explorer | [docs](docs) | Published earlier. It shows saved samples of the prototype. |
+| GitHub Pages | [Worked examples](https://emrekisi.github.io/DiffGeoJl/) and [original explorer](https://emrekisi.github.io/DiffGeoJl/explorer.html) | The 17 examples show saved calculator results. The explorer uses the M0 samples. New calculations require the local service. |
 
 ### New since milestone M5
 

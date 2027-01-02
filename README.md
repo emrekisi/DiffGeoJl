@@ -2,7 +2,9 @@
 
 **Differential geometry of curves and surfaces in Julia**
 
-[Installation](INSTALL.md) · [Tutorials](tutorials/README.md) · [API reference](reference/README.md) · [Calculator](M5.md) · [Interactive explorer](https://emrekisi.github.io/DiffGeoJl/)
+[Worked examples](https://emrekisi.github.io/DiffGeoJl/) · [Local calculator](M5.md) · [Installation](INSTALL.md) · [Tutorials](tutorials/README.md) · [API reference](reference/README.md)
+
+**[Explore 17 Julia calculations in your browser](https://emrekisi.github.io/DiffGeoJl/)**. Rotate the [torus](https://emrekisi.github.io/DiffGeoJl/?example=torus), inspect a [geodesic leaving its chart](https://emrekisi.github.io/DiffGeoJl/?example=cylinder) or download the [harmonic oscillator](https://emrekisi.github.io/DiffGeoJl/?example=oscillator) data. The public site displays saved results. To change a formula or run a new calculation, [start the local calculator](#use-the-calculator).
 
 Guides to [curves](M1.md), [surfaces](M2.md), [differential equations](M3.md) and [figures](M4.md) · [Examples](examples) · [Tests](test) · [State of the release](RELEASE.md)
 
@@ -22,7 +24,7 @@ Start Julia 1.12 in the folder of your project with `julia --project=.` and add 
 
 ```julia
 using Pkg
-Pkg.add(url="C:/path/to/DiffGeoJl", rev="0123456789abcdef0123456789abcdef01234567")
+Pkg.add(url="https://github.com/emrekisi/DiffGeoJl.git", rev="441146495a2f6562da6e4ef86ee3825513d9c6cf")
 ```
 
 The address is that of the repository or of a clone on your computer, and `rev` is the full number of the commit. Your project then has one new dependency, and its manifest records exactly this state of the package. [Installation](INSTALL.md) explains how to begin with the tested versions, how to repeat a calculation elsewhere and what the optional packages do. The [tutorials](tutorials/README.md) begin with such a project.
@@ -79,11 +81,11 @@ The figures show both unit normals of a sphere of radius 2, whose legend gives t
 
 ## Explore the geometry
 
-[Move a point to a pole](https://emrekisi.github.io/DiffGeoJl/) of the sphere of radius two. The polar parametrization loses rank. In a graph chart at the same pole the Gaussian curvature is $1/4$. Try the helix under two torsion signs, change the speed along a circle or examine the gap in a punctured line.
+The [worked examples](https://emrekisi.github.io/DiffGeoJl/) use the same figure and result renderer as the local calculator. To reproduce a calculation, download its record from **Files and reproduction** and run the command shown there. To refresh every example, start the calculator on port 8722 from a clean checkout and run `python -B tools/build_site.py` in another terminal from the repository root. The builder reads only the built-in examples in its own session.
 
-The site displays saved samples from the [M0 prototype](m0/README.md), which has its own environment. DiffGeoJl contains the same source files as its module `DiffGeoJl.M0Trial`.
+The [original explorer](https://emrekisi.github.io/DiffGeoJl/explorer.html) lets you move a point to a pole of the sphere of radius two. The polar parametrization loses rank. In a graph chart at the same pole the Gaussian curvature is $1/4$. Try the helix under two torsion signs, change the speed along a circle or examine the gap in a punctured line.
 
-To reproduce the site samples, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
+The original explorer uses the [M0 prototype](m0/README.md), which has its own environment. DiffGeoJl contains the same source files as its module `DiffGeoJl.M0Trial`. To reproduce these samples, replace `sphere` below with any [request name](docs/requests) and keep the output file outside the source directories.
 
 ```sh
 julia --startup-file=no --project=m0 -e "using Pkg; Pkg.instantiate()"
